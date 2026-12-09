@@ -49,6 +49,7 @@ import { RoadmapModal } from './components/modals/RoadmapModal.jsx'
 import { CommandPalette } from './components/overlays/CommandPalette.jsx'
 import { AccountModal } from './components/account/AccountModal.jsx'
 import { ConflictModal } from './components/account/ConflictModal.jsx'
+import { notify } from './utils/notify.js'
 
 export default function App() {
   const [state, setState] = useAppState()
@@ -143,14 +144,7 @@ export default function App() {
   const semesters = state.semesters || []
 
   useEffect(() => {
-    const notify = (title, body) => {
-      if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification(title, { body })
-        return true
-      }
-      return false
-    }
-    const tick = () => {
+    const tick = async () => {
       const now = Date.now()
       const today = todayKey()
       const tomorrowDate = new Date(`${today}T12:00:00`)
@@ -162,36 +156,35 @@ export default function App() {
         ...tasksOnDate(state.tasks, tomorrow).filter((task) => !todayTasks.some((current) => current.id === task.id && current.occurrenceDue === task.occurrenceDue)),
         ...state.tasks.filter((task) => !task.recurring?.frequency && task.due && new Date(task.due).getTime() <= now && !todayTasks.some((current) => current.id === task.id)),
       ]
-      occurrences.forEach((task) => {
+      for (const task of occurrences) {
         const occurrenceDate = task.recurring?.frequency && task.occurrenceDue ? task.occurrenceDue.slice(0, 10) : task.due?.slice(0, 10)
-        if (!occurrenceDate || taskDoneOnDate(task, occurrenceDate)) return
+        if (!occurrenceDate || taskDoneOnDate(task, occurrenceDate)) continue
         const due = new Date(taskDueOnDate(task, occurrenceDate)).getTime()
         const keyBase = `task:${task.id}:${occurrenceDate}`
         if (due > now && due - now <= 24 * 60 * 60 * 1000 && !sessionStorage.getItem(`${keyBase}:24h`)) {
-          if (notify('Task due within 24 hours', task.name)) sessionStorage.setItem(`${keyBase}:24h`, '1')
+          if (await notify('Task due within 24 hours', task.name, `${keyBase}:24h`)) sessionStorage.setItem(`${keyBase}:24h`, '1')
         }
         if (due <= now && !sessionStorage.getItem(`${keyBase}:overdue`)) {
-          if (notify('Task overdue', `${task.name} needs your attention.`)) sessionStorage.setItem(`${keyBase}:overdue`, '1')
+          if (await notify('Task overdue', `${task.name} needs your attention.`, `${keyBase}:overdue`)) sessionStorage.setItem(`${keyBase}:overdue`, '1')
         }
-      })
-      state.classes.forEach((c) => {
-        if (!c.time || !c.days?.includes(new Date().getDay())) return
+      }
+      for (const c of state.classes) {
+        if (!c.time || !c.days?.includes(new Date().getDay())) continue
         const [hour, minute] = c.time.split(':').map(Number)
         const start = new Date(); start.setHours(hour, minute, 0, 0)
-        if (start.getTime() - now > 9.5 * 60000 && start.getTime() - now < 10.5 * 60000 && !sessionStorage.getItem(`class:${c.id}:${start.toISOString().slice(0, 10)}`) && notify('Class starting in 10 minutes', c.name)) sessionStorage.setItem(`class:${c.id}:${start.toISOString().slice(0, 10)}`, '1')
-      })
+        const key = `class:${c.id}:${todayKey()}`
+        const until = start.getTime() - now
+        // Any time in the last 10 minutes before class counts: background tabs and
+        // sleeping laptops tick late, and a one-minute window was easy to skip.
+        if (until > 0 && until <= 10 * 60000 && !sessionStorage.getItem(key) && await notify('Class starting soon', `${c.name} starts at ${c.time}.`, key)) sessionStorage.setItem(key, '1')
+      }
     }
-    let id
-    const start = () => {
-      tick()
-      id = setInterval(tick, 30000)
-    }
-    if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission().then(start).catch(start)
-    } else {
-      start()
-    }
-    return () => clearInterval(id)
+    tick()
+    const id = setInterval(tick, 30000)
+    // Catch up as soon as the tab is visible again instead of waiting for a throttled timer.
+    const onVisible = () => { if (document.visibilityState === 'visible') tick() }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', onVisible) }
   }, [state.tasks, state.classes])
 
   // ── Modal helpers ────────────────────────────────────────────────────────
@@ -577,7 +570,7 @@ export default function App() {
         onToggleTask={togTask}
         onPomodoroComplete={() => {
           setState((prev) => ({ ...prev, pomodoroSessions: [...(prev.pomodoroSessions || []), { id: uid(), startedAt: new Date().toISOString(), minutes: prev.timerPresets.focus, type: 'focus' }] }))
-          if ('Notification' in window && Notification.permission === 'granted') new Notification('Pomodoro complete', { body: 'Great work. Time for a break.' })
+          notify('Pomodoro complete', 'Great work. Time for a break.', 'pomodoro')
           showToast('Session complete ✓')
         }}
       />
