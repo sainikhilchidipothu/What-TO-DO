@@ -118,7 +118,8 @@ export function TasksList({
             const subtasksTotal = (t.subtasks || []).length
             const isUrgent = urgentTasks.some((ut) => ut.id === t.id)
             const hoursDiff = Math.max(0, Math.floor((due - now) / (1000 * 60 * 60)))
-            const hoursText = ov ? overdueDuration(effectiveDue, now) : hoursDiff < 24 ? `${hoursDiff}h left` : ''
+            const dueSoon = !done && !ov && due - now <= 3 * 60 * 60 * 1000
+            const hoursText = ov ? overdueDuration(effectiveDue, now) : hoursDiff < 1 ? `${Math.max(1, Math.ceil((due - now) / 60000))}m left` : hoursDiff < 24 ? `${hoursDiff}h left` : ''
             const linkedClass = t.classId ? classes.find((c) => c.id === t.classId) : null
 
             return (
@@ -134,15 +135,17 @@ export function TasksList({
                   {done && <Check size={12} strokeWidth={3} className="text-zinc-950 m-auto" />}
                 </button>
                 <div className="flex-1 min-w-0 cursor-pointer" onClick={() => onEdit(t.id)}>
-                  <p className={`font-sans text-sm truncate font-semibold ${done ? 'text-zinc-500 line-through' : 'text-white'}`}>
+                  <p className={`font-sans text-sm truncate font-semibold ${done ? 'text-zinc-500 line-through' : ov || dueSoon ? 'text-red-400' : 'text-white'}`}>
                     {t.name}
                   </p>
                   <div className="flex items-center gap-2 mt-1 flex-wrap">
-                    <p className={`font-sans text-xs font-medium ${ov ? 'text-[#e0a0a0]' : isUrgent ? 'text-zinc-300' : 'text-zinc-500'}`}>
+                    <p className={`font-sans text-xs font-medium ${ov || dueSoon ? 'text-red-400' : isUrgent ? 'text-zinc-300' : 'text-zinc-500'}`}>
                       {done
                         ? 'DONE'
                         : ov
                         ? `OVERDUE · ${hoursText}`
+                        : dueSoon
+                        ? `DUE SOON · ${hoursText}`
                         : hoursText
                         ? `${due.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · ${hoursText}`
                         : due.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}

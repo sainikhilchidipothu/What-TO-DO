@@ -81,7 +81,7 @@ export function AccountMenu({ account, onOpenAccount, onSignIn, onSignOut, onTod
       </button>
 
       {open && (
-        <div role="menu" aria-label="Account" className="absolute right-0 top-full mt-2 w-72 z-40 rounded-xl border border-zinc-700 bg-zinc-900 shadow-floating p-2 animate-slideUp">
+        <div role="menu" aria-label="Account" className="absolute right-0 top-full mt-2 w-72 z-40 rounded-xl bg-zinc-900 shadow-floating p-2 animate-slideUp">
           {/* Identity */}
           <div className="flex items-center gap-3 px-3 pt-3 pb-3">
             <Avatar name={name} email={user ? email : ''} size="lg" />

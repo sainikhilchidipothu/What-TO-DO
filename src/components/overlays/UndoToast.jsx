@@ -21,7 +21,7 @@ export function UndoToast({ item, onUndo, onDismiss }) {
   return (
     <div
       role="alert"
-      className="fixed bottom-6 right-6 bg-zinc-900 border-2 border-red-500 rounded-xl px-5 py-4 z-[300] flex items-center gap-6 min-w-[380px] max-w-[calc(100vw-48px)] shadow-floating"
+      className="fixed bottom-6 right-6 bg-zinc-900 rounded-xl px-5 py-4 z-[300] flex items-center gap-6 min-w-[380px] max-w-[calc(100vw-48px)] shadow-floating"
     >
       <div className="flex-1">
         <p className="font-sans text-[15px] text-white font-bold mb-2">

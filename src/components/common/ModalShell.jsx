@@ -39,7 +39,7 @@ export function ModalShell({ onClose, children, labelledBy = 'modal-title', widt
       <div
         ref={dialogRef}
         style={{ maxWidth: width }}
-        className="bg-zinc-950 border border-zinc-800 rounded-2xl p-7 w-full max-h-[90vh] overflow-y-auto shadow-floating"
+        className="bg-zinc-950 rounded-2xl p-7 w-full max-h-[90vh] overflow-y-auto shadow-floating"
       >
         {children}
       </div>

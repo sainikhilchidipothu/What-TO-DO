@@ -12,7 +12,7 @@ export function VacationTasksWarning({ onClose, onConfirm, taskCount }) {
 
   return (
     <Backdrop onClose={onClose}>
-      <WarningCard borderColor="border-red-500">
+      <WarningCard>
         <div className="text-center mb-6">
           <TriangleAlert size={40} strokeWidth={1.5} className="mx-auto mb-4 text-red-400" aria-hidden="true" />
           <h2 id="modal-title" className="font-sans text-2xl text-red-500 mb-3 font-bold tracking-wide">
@@ -40,7 +40,7 @@ export function TaskVacationWarning({ onClose, onConfirm, taskDate }) {
 
   return (
     <Backdrop onClose={onClose}>
-      <WarningCard borderColor="border-zinc-500">
+      <WarningCard>
         <div className="text-center mb-6">
           <TreePalm size={40} strokeWidth={1.5} className="mx-auto mb-4 text-zinc-300" aria-hidden="true" />
           <h2 id="modal-title" className="font-sans text-2xl text-zinc-200 mb-3 font-bold tracking-wide">
@@ -68,7 +68,7 @@ export function DeleteWarningModal({ onClose, onConfirm }) {
 
   return (
     <Backdrop onClose={onClose} strong>
-      <WarningCard borderColor="border-red-500" borderWidth="border-[5px]" maxWidth="max-w-[520px]" padding="p-10">
+      <WarningCard maxWidth="max-w-[520px]" padding="p-10">
         <div className="text-center mb-7">
           <TriangleAlert size={48} strokeWidth={1.5} className="mx-auto mb-5 text-red-400" aria-hidden="true" />
           <h2 id="modal-title" className="font-sans text-[26px] text-red-500 mb-4 font-bold tracking-wide">
@@ -115,9 +115,9 @@ function Backdrop({ children, onClose, strong = false }) {
   )
 }
 
-function WarningCard({ children, borderColor, borderWidth = 'border-2', padding = 'p-8', maxWidth = 'max-w-[480px]' }) {
+function WarningCard({ children, padding = 'p-8', maxWidth = 'max-w-[480px]' }) {
   return (
-    <div className={`bg-zinc-950 rounded-2xl mx-auto ${borderWidth} ${borderColor} ${padding} ${maxWidth}`}>
+    <div className={`bg-zinc-950 rounded-2xl mx-auto ${padding} ${maxWidth}`}>
       {children}
     </div>
   )

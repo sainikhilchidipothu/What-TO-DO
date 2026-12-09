@@ -6,7 +6,7 @@ export function UrgentTasksAlert({ urgentTasks, onDismiss }) {
     <div
       role="alert"
       aria-live="polite"
-      className="urgent-alert fixed top-[92px] right-6 bg-zinc-900 border-2 border-red-500 rounded-xl px-5 py-4 z-[90] w-[340px] max-w-[calc(100vw-48px)] shadow-floating"
+      className="urgent-alert fixed top-[92px] right-6 bg-zinc-900 rounded-xl px-5 py-4 z-[90] w-[340px] max-w-[calc(100vw-48px)] shadow-floating"
     >
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
@@ -30,7 +30,7 @@ export function UrgentTasksAlert({ urgentTasks, onDismiss }) {
           const hoursLeft = Math.ceil((due - new Date()) / (1000 * 60 * 60))
           const overdue = due <= new Date()
           return (
-            <div key={task.id} className="px-3 py-2 mb-2 bg-zinc-950/60 border border-zinc-800 rounded-md">
+            <div key={task.id} className="px-3 py-2 mb-2 bg-zinc-950/60 rounded-md">
               <p className="font-sans text-xs text-white mb-1">{task.name}</p>
               <p className="font-sans text-[11px] text-red-500">{overdue ? 'OVERDUE · needs attention' : `${hoursLeft}h left`}</p>
             </div>

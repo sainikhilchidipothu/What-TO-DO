@@ -24,20 +24,20 @@ export function DayPreviewCard({ dateKey, state, position }) {
 
   return (
     <div
-      style={{ left: x, top: y, maxWidth: MAX_W, borderColor: isTargetDay ? '#a1a1aa' : '#71717a' }}
-      className="absolute z-[1000] bg-zinc-900 border-2 rounded-xl p-4 min-w-[240px] shadow-floating pointer-events-none"
+      style={{ left: x, top: y, maxWidth: MAX_W }}
+      className="absolute z-[1000] bg-zinc-900 rounded-xl p-4 min-w-[240px] shadow-floating pointer-events-none"
     >
       <p className="font-sans text-sm text-white mb-3 font-bold tracking-wide">{dateStr}</p>
 
       {isTargetDay && (
-        <div className="flex items-center gap-3 mb-3 px-3 py-3 bg-zinc-800 rounded-lg border-2 border-zinc-500">
+        <div className="flex items-center gap-3 mb-3 px-3 py-3 bg-zinc-800 rounded-lg">
           <Target size={16} className="text-zinc-300" aria-hidden="true" />
           <span className="font-sans text-[13px] text-zinc-300 font-bold tracking-wide">THE DAY!</span>
         </div>
       )}
 
       {isEmpty ? (
-        <div className="px-3 py-3 bg-zinc-800/60 rounded-lg border-2 border-zinc-700 text-center">
+        <div className="px-3 py-3 bg-zinc-800/60 rounded-lg text-center">
           <p className="font-sans text-xs text-zinc-500 font-medium">Nothing scheduled</p>
         </div>
       ) : (
@@ -91,9 +91,9 @@ export function DayPreviewCard({ dateKey, state, position }) {
   )
 }
 
-function Row({ icon, color, label, bg = 'rgba(43,43,43,0.6)', borderColor = '#3f3f3f' }) {
+function Row({ icon, color, label, bg = 'rgba(43,43,43,0.6)' }) {
   return (
-    <div style={{ background: bg, borderColor }} className="flex items-center gap-3 mb-3 px-3 py-2 rounded-lg border-2">
+    <div style={{ background: bg }} className="flex items-center gap-3 mb-3 px-3 py-2 rounded-lg">
       <span className="text-zinc-300" aria-hidden="true">{icon}</span>
       <span style={{ color }} className="font-sans text-xs font-semibold">{label}</span>
     </div>
