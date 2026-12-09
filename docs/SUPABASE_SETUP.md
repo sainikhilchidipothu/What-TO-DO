@@ -134,7 +134,13 @@ build time, so a rebuild is required after changing them.)
   The device then remembers it syncs with that account, so reopening the app
   never asks again. Offline edits are uploaded on the next visit, and if both
   sides changed in the meantime they're combined automatically.
-- **Ongoing:** local edits push up (debounced ~1.5s); returning focus to a tab
-  pulls down anything changed on another device.
+- **Ongoing:** local edits push up about 1.5s after you stop typing. The app
+  also pulls every 30 seconds while it is open, when you return to the tab, and
+  when you come back online.
+- **Editing on two devices at once:** nothing is overwritten. Each save only
+  goes through if the cloud copy is the one this device last saw; otherwise the
+  app pulls the newer copy, combines both sets of changes (including deletions)
+  and saves again. If both devices changed the same field of the same item, the
+  device saving last keeps its value.
 - **Offline:** edits save locally and sync the next time you're online. The
   account button shows an amber dot while sync can't reach the server.

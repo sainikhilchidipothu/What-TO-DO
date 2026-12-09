@@ -25,6 +25,7 @@ A personal productivity tracker to keep your daily routine in one place. Goals, 
 - **Import / export** your data as a JSON backup at any time
 - **Recurring tasks** — daily, weekly, or selected weekdays (for example Mon/Wed/Fri)
 - **Browser reminders** for due tasks, Pomodoro completion, and classes starting in 10 minutes
+- **Push reminders when the app is closed** (optional, with account sync; see [push setup](docs/PUSH_REMINDERS.md))
 - **Weekly review** with completed work, top-three wins, next-week planning, streak context, GPA, and study hours by class
 - **Command palette** with `Cmd/Ctrl+K` and a five-second undo for deletes
 - **Daily top three**: star up to three tasks that must get done today. The streak only grows on days when all of them are finished

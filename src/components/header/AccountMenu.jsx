@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Avatar } from '../common/Avatar.jsx'
+import { pushSupported, isPushEnabled, enablePush, disablePush } from '../../lib/push.js'
 
 const SYNC = {
   syncing: { dot: 'bg-zinc-400 animate-pulse', label: 'Syncing…' },
@@ -20,6 +21,23 @@ export function AccountMenu({ account, onOpenAccount, onSignIn, onSignOut, onTod
   const wrapRef = useRef(null)
   const { configured, user, name, email, syncStatus } = account
   const sync = user ? SYNC[syncStatus] || SYNC.idle : null
+  const canPush = Boolean(user) && pushSupported()
+  const [push, setPush] = useState({ on: false, busy: false, error: '' })
+
+  useEffect(() => {
+    if (open && canPush) isPushEnabled().then((on) => setPush((p) => ({ ...p, on })))
+  }, [open, canPush])
+
+  const togglePush = async () => {
+    setPush((p) => ({ ...p, busy: true, error: '' }))
+    try {
+      if (push.on) await disablePush()
+      else await enablePush(user.id)
+      setPush({ on: !push.on, busy: false, error: '' })
+    } catch (e) {
+      setPush({ on: push.on, busy: false, error: e.message || 'Could not change reminders.' })
+    }
+  }
 
   useEffect(() => {
     if (!open) return
@@ -95,6 +113,15 @@ export function AccountMenu({ account, onOpenAccount, onSignIn, onSignOut, onTod
           <button role="menuitem" onClick={run(onToday)} className={`${ITEM} sm:hidden`}>Go to today</button>
           <button role="menuitem" onClick={run(onSearch)} className={`${ITEM} md:hidden`}>Search</button>
           <button role="menuitem" onClick={run(onReview)} className={ITEM}>Weekly review</button>
+          {canPush && (
+            <>
+              <button role="menuitemcheckbox" aria-checked={push.on} disabled={push.busy} onClick={togglePush} className={`${ITEM} justify-between`}>
+                <span>Reminders when the app is closed</span>
+                <span className={`text-[11px] font-bold ${push.on ? 'text-white' : 'text-zinc-500'}`}>{push.busy ? '…' : push.on ? 'ON' : 'OFF'}</span>
+              </button>
+              {push.error && <p role="alert" className="px-3 pb-2 font-sans text-[11px] text-red-300">{push.error}</p>}
+            </>
+          )}
 
           <div className="border-t border-zinc-800 my-1" />
           <button role="menuitem" onClick={run(onExport)} className={ITEM}>Export backup</button>
