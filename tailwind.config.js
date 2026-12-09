@@ -28,7 +28,6 @@ export default {
       boxShadow: {
         panel: '0 1px 0 0 rgba(255,255,255,0.04) inset, 0 8px 24px -8px rgba(0,0,0,0.5)',
         floating: '0 20px 60px rgba(0,0,0,0.75)',
-        glow: '0 0 0 1px rgba(255,255,255,0.35), 0 0 24px rgba(255,255,255,0.2)',
       },
       keyframes: {
         slideUp: {

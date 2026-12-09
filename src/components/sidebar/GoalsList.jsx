@@ -4,6 +4,7 @@ import { CATEGORIES, CAT_COLORS, DAYS_SHORT } from '../../constants.js'
 import { todayKey, daysLeft } from '../../utils/date.js'
 import { getStreaks, isHabitUpcoming } from '../../utils/helpers.js'
 import { EmptyState } from '../common/EmptyState.jsx'
+import { Check, Flame, Lock, Star, Target, X } from 'lucide-react'
 
 export function GoalsList({
   habits,
@@ -35,7 +36,7 @@ export function GoalsList({
             id="goal-cat-filter"
             value={catFilter}
             onChange={(e) => setCatFilter(e.target.value)}
-            className="bg-zinc-950 border border-zinc-800 text-zinc-400 rounded px-1.5 py-1 text-[11px] outline-none cursor-pointer"
+            className="bg-zinc-950 border border-zinc-800 text-zinc-400 rounded-md px-2 py-1 text-[11px] outline-none cursor-pointer"
           >
             <option value="all">All</option>
             {uniqueCats.map((c) => <option key={c} value={c}>{CATEGORIES[c] || c}</option>)}
@@ -54,11 +55,11 @@ export function GoalsList({
         {filtered.length === 0 ? (
           habits.length === 0 ? (
             <EmptyState
-              icon="🎯"
-              title="Start tracking a habit"
-              description="Goals are things you want to do regularly — exercise, read, study. Track them daily and build streaks."
+              icon={<Target size={28} strokeWidth={1.5} />}
+              title="Build habits that stick"
+              description="Check in once a day on what matters, like exercise, reading or study, and watch your streak grow."
               shortcut="Ctrl+N"
-              ctaLabel="+ ADD YOUR FIRST GOAL"
+              ctaLabel="ADD A GOAL"
               onCta={onAdd}
             />
           ) : (
@@ -75,65 +76,65 @@ export function GoalsList({
             return (
               <div
                 key={h.id}
-                className={`border-b border-zinc-900 px-4 py-2.5 transition-colors ${upcoming ? 'opacity-50' : ''}`}
+                className={`border-b border-zinc-900 px-4 py-3 transition-colors ${upcoming ? 'opacity-50' : ''}`}
               >
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                   <button
                     onClick={() => !upcoming && onToggle(h.id, today)}
                     disabled={upcoming}
                     aria-label={upcoming ? `${h.name} hasn't started yet` : isDone ? `Mark ${h.name} as not done` : `Mark ${h.name} as done`}
                     aria-pressed={isDone}
                     style={{ borderColor: isDone ? col : undefined, background: isDone ? col : undefined }}
-                    className={`w-[18px] h-[18px] rounded flex-shrink-0 transition-all duration-150 border-2 ${
+                    className={`w-[18px] h-[18px] rounded-md flex-shrink-0 transition-all duration-150 border-2 ${
                       upcoming ? 'border-zinc-700 cursor-not-allowed' : isDone ? '' : 'border-zinc-600 bg-transparent cursor-pointer'
                     }`}
                   >
-                    {isDone && <span className="text-[11px] text-zinc-950 block text-center leading-[18px] font-bold">✓</span>}
+                    {isDone && <Check size={12} strokeWidth={3} className="text-zinc-950 m-auto" />}
                   </button>
                   <button
                     onClick={() => onEdit(h.id)}
                     aria-label={`Edit ${h.name}`}
                     className={`flex-1 bg-transparent border-none cursor-pointer font-sans text-sm text-left transition-colors font-semibold truncate ${isDone ? 'text-zinc-400' : 'text-white'}`}
                   >
-                    {h.pinned && <span className="text-accent mr-1" aria-hidden="true">★</span>}
+                    {h.pinned && <Star size={12} fill="currentColor" className="inline text-accent mr-1 -mt-0.5" aria-hidden="true" />}
                     {h.name}
                   </button>
                   <button
                     onClick={() => onTogglePin(h.id)}
                     aria-label={h.pinned ? `Unpin ${h.name}` : `Pin ${h.name}`}
                     aria-pressed={!!h.pinned}
-                    className={`tap-target font-sans text-[11px] px-1 py-0.5 rounded transition-colors bg-transparent border-none cursor-pointer ${h.pinned ? 'text-accent' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`tap-target font-sans text-[11px] px-1 py-1 rounded-md transition-colors bg-transparent border-none cursor-pointer ${h.pinned ? 'text-accent' : 'text-zinc-500 hover:text-zinc-300'}`}
                   >
-                    ★
+                    <Star size={14} fill={h.pinned ? 'currentColor' : 'none'} aria-hidden="true" />
                   </button>
                   <button
                     onClick={() => onDelete(h.id)}
                     aria-label={`Delete ${h.name}`}
-                    className="tap-target font-sans text-[11px] px-1 py-0.5 rounded transition-colors bg-transparent border-none cursor-pointer text-zinc-500 hover:text-red-400"
+                    className="tap-target font-sans text-[11px] px-1 py-1 rounded-md transition-colors bg-transparent border-none cursor-pointer text-zinc-500 hover:text-red-400"
                   >
-                    ✕
+                    <X size={14} aria-hidden="true" />
                   </button>
                 </div>
-                <div className="flex gap-3 ml-7 mt-1.5 items-center flex-wrap">
+                <div className="flex gap-3 ml-7 mt-2 items-center flex-wrap">
                   {upcoming ? (
                     <span className="font-sans text-[11px] text-accent font-bold">
-                      🔒 starts in {daysLeft(h.startDate)}d · {h.startDate}
+                      <Lock size={11} className="inline -mt-0.5 mr-1" aria-hidden="true" />starts in {daysLeft(h.startDate)}d · {h.startDate}
                     </span>
                   ) : (
                     <span className="font-sans text-[11px] text-zinc-400 font-medium">
-                      🔥 {current} · best {best}
+                      <Flame size={11} className="inline -mt-0.5 mr-1" aria-hidden="true" />{current} · best {best}
                     </span>
                   )}
                   {h.category && (
                     <span
                       style={{ color: col, background: col + '2a' }}
-                      className="font-sans text-[11px] px-1.5 py-0.5 rounded font-bold"
+                      className="font-sans text-[11px] px-2 py-1 rounded-md font-bold"
                     >
                       {CATEGORIES[h.category] || h.category}
                     </span>
                   )}
                   {h.specificDays?.length > 0 && (
-                    <span className="font-sans text-[10px] text-zinc-500 font-medium">
+                    <span className="font-sans text-[11px] text-zinc-500 font-medium">
                       {h.specificDays.map((d) => DAYS_SHORT[d][0]).join('')}
                     </span>
                   )}

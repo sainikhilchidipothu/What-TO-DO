@@ -16,8 +16,8 @@ const SYNC_LABEL = {
 }
 
 const INPUT = 'w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-sans text-sm placeholder:text-zinc-600 focus:border-accent focus:outline-none transition-colors'
-const LABEL = 'block font-sans text-[11px] font-bold text-zinc-400 mb-1.5'
-const PRIMARY = 'w-full py-3 rounded-lg bg-accent text-zinc-950 hover:brightness-90 disabled:opacity-60 cursor-pointer font-sans text-[13px] font-black tracking-wide transition-all duration-150'
+const LABEL = 'block font-sans text-[11px] font-bold text-zinc-400 mb-2'
+const PRIMARY = 'w-full py-3 rounded-lg bg-accent text-zinc-950 hover:brightness-90 disabled:opacity-60 cursor-pointer font-sans text-[13px] font-bold tracking-wide transition-all duration-150'
 const SECONDARY = 'w-full py-3 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer font-sans text-[13px] font-bold tracking-wide transition-all duration-150'
 const LINK = 'bg-transparent border-none p-0 cursor-pointer font-sans text-xs text-zinc-300 underline-offset-2 hover:text-white hover:underline'
 const MIN_PASSWORD = 6
@@ -98,7 +98,7 @@ function ProfileView({ auth, syncStatus, userName, onSaveName, onClose }) {
       <div className="flex items-center gap-4 mb-6">
         <Avatar name={savedName} email={user.email} size="lg" />
         <div className="min-w-0">
-          <h2 id="modal-title" className="font-sans text-xl font-black text-white truncate">{savedName || 'Your account'}</h2>
+          <h2 id="modal-title" className="font-sans text-xl font-bold text-white truncate">{savedName || 'Your account'}</h2>
           <p className="font-sans text-[13px] text-zinc-400 truncate">{user.email}</p>
         </div>
       </div>
@@ -119,7 +119,7 @@ function ProfileView({ auth, syncStatus, userName, onSaveName, onClose }) {
             <button
               type="submit"
               disabled={busy || !dirty}
-              className="shrink-0 px-4 rounded-lg bg-accent text-zinc-950 hover:brightness-90 disabled:opacity-40 disabled:cursor-default cursor-pointer font-sans text-xs font-black transition-all"
+              className="shrink-0 px-4 rounded-lg bg-accent text-zinc-950 hover:brightness-90 disabled:opacity-40 disabled:cursor-default cursor-pointer font-sans text-xs font-bold transition-all"
             >
               {busy ? 'Saving…' : 'Save'}
             </button>
@@ -219,7 +219,7 @@ export function AccountModal({ auth, syncStatus, userName = '', onSaveName, onCl
   if (!auth.configured) {
     return (
       <ModalShell onClose={onClose} width={440}>
-        <h2 id="modal-title" className="font-sans text-xl font-black text-white tracking-wide mb-1">Sign-in isn't set up yet</h2>
+        <h2 id="modal-title" className="font-sans text-xl font-bold text-white tracking-wide mb-1">Sign-in isn't set up yet</h2>
         <p className="font-sans text-[13px] text-zinc-400 mb-4 leading-relaxed">
           This build of the app doesn't have its Supabase keys, so accounts are turned off. Your data is still saved on this device.
         </p>
@@ -238,7 +238,7 @@ export function AccountModal({ auth, syncStatus, userName = '', onSaveName, onCl
   if (user && auth.recovering) {
     return (
       <ModalShell onClose={onClose} width={440}>
-        <h2 id="modal-title" className="font-sans text-xl font-black text-white tracking-wide mb-1">Choose a new password</h2>
+        <h2 id="modal-title" className="font-sans text-xl font-bold text-white tracking-wide mb-1">Choose a new password</h2>
         <p className="font-sans text-[13px] text-zinc-400 mb-6 leading-relaxed">Signed in as {user.email}. Set a new password to finish.</p>
         <SetPasswordForm auth={auth} label="Save new password" />
       </ModalShell>
@@ -273,7 +273,7 @@ export function AccountModal({ auth, syncStatus, userName = '', onSaveName, onCl
 
   return (
     <ModalShell onClose={onClose} width={420}>
-      <h2 id="modal-title" className="font-sans text-xl font-black text-white tracking-wide mb-1">{heading}</h2>
+      <h2 id="modal-title" className="font-sans text-xl font-bold text-white tracking-wide mb-1">{heading}</h2>
       <p className="font-sans text-[13px] text-zinc-400 mb-5 leading-relaxed">{blurb}</p>
 
       {usesPassword && !sent && (

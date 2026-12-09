@@ -7,6 +7,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { Check, Maximize2, Pause, Play, RotateCcw } from 'lucide-react'
 
 const TIMER_KEY = 'what-to-do-pomodoro'
 
@@ -137,7 +138,7 @@ export function Pomodoro({ presets, setPresets, onSessionComplete, focus, focusT
 
   const timerCard = (
     <div className="bg-zinc-800/50 border border-zinc-700 rounded-xl p-5 w-full">
-      <div className="flex gap-2 mb-[18px]">
+      <div className="flex gap-2 mb-5">
         {[['focus', 'FOCUS'], ['shortBreak', 'BREAK']].map(([k, l]) => (
           <button
             key={k}
@@ -152,7 +153,7 @@ export function Pomodoro({ presets, setPresets, onSessionComplete, focus, focusT
         ))}
       </div>
 
-      <div className="flex justify-center mb-[18px]">
+      <div className="flex justify-center mb-5">
         <div className="relative w-[140px] h-[140px]">
           <svg width={140} height={140} className="-rotate-90" aria-hidden="true">
             <circle cx={70} cy={70} r={60} fill="none" stroke="#3f3f3f" strokeWidth={10} />
@@ -175,41 +176,41 @@ export function Pomodoro({ presets, setPresets, onSessionComplete, focus, focusT
             className="absolute inset-0 flex flex-col items-center justify-center p-5"
           >
             <span className="font-sans font-black text-[26px] text-white tracking-wide">{fmt(secs)}</span>
-            <span className="font-sans text-[10px] text-zinc-400 tracking-wide mt-1.5 font-bold">
+            <span className="font-sans text-[11px] text-zinc-400 tracking-wide mt-2 font-bold">
               {type === 'focus' ? 'FOCUS' : 'BREAK'}
             </span>
           </div>
         </div>
       </div>
 
-      <div className="flex gap-2.5 mb-4">
+      <div className="flex gap-3 mb-4">
         <button
           onClick={toggle}
           aria-label={running ? 'Pause timer' : 'Start timer'}
-          className={`flex-1 py-3.5 border-none cursor-pointer rounded-lg font-sans text-[13px] tracking-wide font-bold transition-all duration-150 ${
+          className={`flex-1 py-4 border-none cursor-pointer rounded-lg font-sans text-[13px] tracking-wide font-bold transition-all duration-150 ${
             running ? 'bg-zinc-900 text-zinc-400' : 'bg-accent text-zinc-950'
           }`}
         >
-          {running ? '⏸ PAUSE' : '▶ START'}
+          {running ? <><Pause size={14} className="inline -mt-0.5 mr-1" aria-hidden="true" />PAUSE</> : <><Play size={14} className="inline -mt-0.5 mr-1" aria-hidden="true" />START</>}
         </button>
         <button
           onClick={reset}
           aria-label="Reset timer"
-          className="px-[18px] py-3.5 border-none bg-zinc-900 text-zinc-400 cursor-pointer rounded-lg text-base transition-all duration-150 font-bold"
+          className="px-5 py-4 border-none bg-zinc-900 text-zinc-400 cursor-pointer rounded-lg text-base transition-all duration-150 font-bold"
         >
-          ⟳
+          <RotateCcw size={16} className="m-auto" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="border-t border-zinc-700 pt-3.5">
+      <div className="border-t border-zinc-700 pt-4">
         {[['focus', 'FOCUS', 5], ['shortBreak', 'BREAK', 1]].map(([k, l, s]) => (
-          <div key={k} className="flex justify-between items-center mb-2.5">
+          <div key={k} className="flex justify-between items-center mb-3">
             <span className="font-sans text-xs text-zinc-400 tracking-wide font-semibold">{l}</span>
-            <div className="flex gap-2.5 items-center">
+            <div className="flex gap-3 items-center">
               <button
                 onClick={() => adjust(k, -s)}
                 aria-label={`Decrease ${l.toLowerCase()} duration`}
-                className="bg-zinc-900 border border-zinc-700 text-zinc-300 cursor-pointer rounded-md px-3 py-1.5 text-base font-sans font-bold transition-all duration-150"
+                className="bg-zinc-900 border border-zinc-700 text-zinc-300 cursor-pointer rounded-md px-3 py-2 text-base font-sans font-bold transition-all duration-150"
               >
                 −
               </button>
@@ -217,7 +218,7 @@ export function Pomodoro({ presets, setPresets, onSessionComplete, focus, focusT
               <button
                 onClick={() => adjust(k, s)}
                 aria-label={`Increase ${l.toLowerCase()} duration`}
-                className="bg-zinc-900 border border-zinc-700 text-zinc-300 cursor-pointer rounded-md px-3 py-1.5 text-base font-sans font-bold transition-all duration-150"
+                className="bg-zinc-900 border border-zinc-700 text-zinc-300 cursor-pointer rounded-md px-3 py-2 text-base font-sans font-bold transition-all duration-150"
               >
                 +
               </button>
@@ -234,9 +235,9 @@ export function Pomodoro({ presets, setPresets, onSessionComplete, focus, focusT
         {timerCard}
         <button
           onClick={() => onFocusChange({ taskId: focusTasks[0]?.id || '' })}
-          className="w-full py-2.5 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-300 hover:text-white font-sans text-[12px] tracking-wide font-bold cursor-pointer"
+          className="w-full py-3 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-300 hover:text-white font-sans text-[12px] tracking-wide font-bold cursor-pointer"
         >
-          ⛶ FOCUS MODE
+          <Maximize2 size={14} className="inline -mt-0.5 mr-2" aria-hidden="true" />FOCUS MODE
         </button>
       </div>
     )
@@ -255,17 +256,17 @@ export function Pomodoro({ presets, setPresets, onSessionComplete, focus, focusT
           className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-3 text-base text-white font-semibold text-center outline-none"
         >
           <option value="">Just focus (no task)</option>
-          {focusTasks.map((t) => <option key={t.id} value={t.id}>{t.picked ? '★ ' : ''}{t.name}</option>)}
+          {focusTasks.map((t) => <option key={t.id} value={t.id}>{t.picked ? '(Top 3) ' : ''}{t.name}</option>)}
         </select>
       </div>
       <div className="w-full max-w-sm">{timerCard}</div>
-      <div className="flex gap-2.5 w-full max-w-sm">
+      <div className="flex gap-3 w-full max-w-sm">
         {task && (
           <button
             onClick={() => { onCompleteTask(task.id); onFocusChange({ taskId: focusTasks.find((t) => t.id !== task.id)?.id || '' }) }}
-            className="flex-1 py-3 rounded-lg border-none bg-emerald-900/60 text-emerald-300 font-sans text-[12px] font-bold cursor-pointer"
+            className="flex-1 py-3 rounded-lg border border-zinc-700 bg-zinc-900 text-white font-sans text-[12px] font-bold cursor-pointer"
           >
-            ✓ MARK DONE
+            <Check size={14} className="inline -mt-0.5 mr-1" aria-hidden="true" />MARK DONE
           </button>
         )}
         <button

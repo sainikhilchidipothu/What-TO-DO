@@ -7,7 +7,7 @@ import { Btn, MTitle, MLabel, MRow } from '../common/Primitives.jsx'
 import { HOURS_12, MINUTES } from '../../constants.js'
 import { uid } from '../../utils/date.js'
 
-const INPUT = 'w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-xs text-zinc-200 outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors font-sans box-border'
+const INPUT = 'w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-3 text-xs text-zinc-200 outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors font-sans box-border'
 
 export function TaskModal({ editId, initial, classes, onClose, onSave }) {
   const [name, setName] = useState(initial?.name || '')
@@ -75,7 +75,7 @@ export function TaskModal({ editId, initial, classes, onClose, onSave }) {
               background: tier === v ? c + '22' : '#252525',
               color: tier === v ? c : '#a1a1aa',
             }}
-            className={`flex-1 py-2.5 rounded-md border cursor-pointer font-sans text-[10px] transition-all duration-150 ${tier === v ? 'font-bold' : 'font-normal'}`}
+            className={`flex-1 py-3 rounded-md border cursor-pointer font-sans text-[11px] transition-all duration-150 ${tier === v ? 'font-bold' : 'font-normal'}`}
           >
             {l}
           </button>
@@ -109,7 +109,7 @@ export function TaskModal({ editId, initial, classes, onClose, onSave }) {
         {subtasks.length > 0 && (
           <div className="bg-zinc-950 border border-zinc-800 rounded-lg p-2">
             {subtasks.map((sub, idx) => (
-              <div key={sub.id} className={`flex items-center gap-2.5 px-2.5 py-2 rounded-md mb-1 ${idx % 2 === 0 ? 'bg-zinc-900' : ''}`}>
+              <div key={sub.id} className={`flex items-center gap-3 px-3 py-2 rounded-md mb-1 ${idx % 2 === 0 ? 'bg-zinc-900' : ''}`}>
                 <input
                   type="checkbox"
                   checked={sub.done}
@@ -129,7 +129,7 @@ export function TaskModal({ editId, initial, classes, onClose, onSave }) {
                 </button>
               </div>
             ))}
-            <p className="font-sans text-[10px] text-zinc-500 mt-2 text-center">
+            <p className="font-sans text-[11px] text-zinc-500 mt-2 text-center">
               {subtasks.filter((s) => s.done).length}/{subtasks.length} completed
             </p>
           </div>
@@ -154,7 +154,7 @@ export function TaskModal({ editId, initial, classes, onClose, onSave }) {
       <select id="task-recurrence" value={recurrence} onChange={(e) => setRecurrence(e.target.value)} className={`${INPUT} mb-2`}>
         <option value="">Does not repeat</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="weekdays">Selected weekdays</option>
       </select>
-      {recurrence === 'weekdays' && <div className="flex flex-wrap gap-2 mb-4">{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day, index) => <button type="button" key={day} onClick={() => setWeekdays((days) => days.includes(index) ? days.filter((x) => x !== index) : [...days, index])} className={`px-2 py-1 rounded text-[10px] ${weekdays.includes(index) ? 'bg-accent text-zinc-950' : 'bg-zinc-800 text-zinc-400'}`}>{day}</button>)}</div>}
+      {recurrence === 'weekdays' && <div className="flex flex-wrap gap-2 mb-4">{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day, index) => <button type="button" key={day} onClick={() => setWeekdays((days) => days.includes(index) ? days.filter((x) => x !== index) : [...days, index])} className={`px-2 py-1 rounded-md text-[11px] ${weekdays.includes(index) ? 'bg-accent text-zinc-950' : 'bg-zinc-800 text-zinc-400'}`}>{day}</button>)}</div>}
 
       <MRow>
         <Btn onClick={onClose} variant="ghost">CANCEL</Btn>

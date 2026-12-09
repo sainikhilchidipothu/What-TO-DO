@@ -15,10 +15,10 @@ export function ShutdownModal({ tasks, onDone, onMove, onMoveAll, onFinish }) {
           <p className="font-sans text-xs text-zinc-400 mb-4">Still open from today. Finish it, or move it to tomorrow.</p>
           <ul className="flex flex-col gap-2 mb-5">
             {tasks.map((t) => (
-              <li key={t.id} className="flex items-center gap-2 bg-zinc-900 rounded-lg px-3 py-2.5">
+              <li key={t.id} className="flex items-center gap-2 bg-zinc-900 rounded-lg px-3 py-3">
                 <span className="flex-1 min-w-0 truncate font-sans text-sm text-white font-semibold">{t.name}</span>
-                <button onClick={() => onDone(t.id)} aria-label={`Mark ${t.name} as done`} className="px-2.5 py-1.5 rounded-md border-none bg-emerald-900/60 text-emerald-300 text-[11px] font-bold cursor-pointer">✓ DONE</button>
-                <button onClick={() => onMove(t.id)} aria-label={`Move ${t.name} to tomorrow`} className="px-2.5 py-1.5 rounded-md border-none bg-zinc-800 text-zinc-300 text-[11px] font-bold cursor-pointer">→ TOMORROW</button>
+                <button onClick={() => onDone(t.id)} aria-label={`Mark ${t.name} as done`} className="px-3 py-2 rounded-md border-none bg-zinc-800 text-white text-[11px] font-bold cursor-pointer">Done</button>
+                <button onClick={() => onMove(t.id)} aria-label={`Move ${t.name} to tomorrow`} className="px-3 py-2 rounded-md border-none bg-zinc-800 text-zinc-300 text-[11px] font-bold cursor-pointer">Tomorrow</button>
               </li>
             ))}
           </ul>

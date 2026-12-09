@@ -23,9 +23,9 @@
   }
 
   /* Accessible focus ring - visible but not obnoxious */
-  /* Apple's on-dark focus blue: stands out from the white buttons and grey borders. */
+  /* White, the one accent, with an offset so it reads around white buttons too. */
   :focus-visible {
-    outline: 2px solid #2997ff;
+    outline: 2px solid #f4f4f5;
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -68,15 +68,6 @@
   .tap-target::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 }
 
-/* Blinking urgent task indicator */
-@keyframes blink {
-  0%, 50%, 100% { opacity: 1; }
-  25%, 75% { opacity: 0.3; }
-}
-
-.urgent-blink {
-  animation: blink 2s ease-in-out infinite;
-}
 
 .header-nav {
   background: #18181b;
@@ -92,11 +83,11 @@
 }
 
 .sidebar > button:first-child {
-  background: linear-gradient(145deg, #27272a 0%, #18181b 70%);
+  background: #1c1c1e;
 }
 
 .sidebar > button:first-child:hover {
-  background: linear-gradient(145deg, #3f3f46 0%, #27272a 70%);
+  background: #232326;
 }
 
 .main-content {
@@ -117,7 +108,6 @@
   border-radius: 12px !important;
   background: #1c1c1e !important;
   border-color: #38383a !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28) !important;
 }
 
 .macro-grid > button:hover {
@@ -157,7 +147,7 @@
   max-width: 90%;
   padding: 1px 3px;
   border: 1px solid;
-  border-radius: 3px;
+  border-radius: 4px;
   background: #18181b;
   color: #fff;
   font-size: 8px;
@@ -180,7 +170,6 @@
 
 /* Reduced motion respect */
 @media (prefers-reduced-motion: reduce) {
-  .urgent-blink { animation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

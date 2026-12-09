@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/sainikhilchidipothu/What-TO-DO/actions/workflows/ci.yml/badge.svg)](https://github.com/sainikhilchidipothu/What-TO-DO/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A personal productivity tracker to keep your daily routine in one place. Goals, tasks, classes, and journaling, all offline-first and free to use.
+Stay on top of every deadline, build habits that last, and get through your day with focus. Goals, tasks, classes and journaling in one place. Free, works offline, no account needed.
 
 🔗 **Live app:** [what-to-do-nu.vercel.app](https://what-to-do-nu.vercel.app/)
 

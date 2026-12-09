@@ -259,7 +259,7 @@ export default function App() {
           { startDate: prev.vacationMode.startDate, endDate: prev.vacationMode.endDate, days },
         ],
       }))
-      showToast('Vacation completed ✓')
+      showToast('Vacation completed')
     }
   }, [state.vacationMode, setState, showToast])
 
@@ -273,7 +273,7 @@ export default function App() {
         : { ...prev, habits: [...prev.habits, { id: uid(), ...data, pinned: false }] }
     )
     close()
-    showToast(editId ? 'Goal updated ✓' : 'Goal added ✓')
+    showToast(editId ? 'Goal updated' : 'Goal added')
   }
 
   const delHabit = (id) => {
@@ -326,7 +326,7 @@ export default function App() {
     setTaskVacationWarning(null)
     setPendingTaskData(null)
     close()
-    showToast(data.editId ? 'Task updated ✓' : 'Task added ✓')
+    showToast(data.editId ? 'Task updated' : 'Task added')
   }
 
   const delTask = (id) => {
@@ -357,7 +357,7 @@ export default function App() {
         level: Math.floor(newXP / 100) + 1,
       }
     })
-    if (!wasCompleted) showToast('+10 XP — task completed ✓')
+    if (!wasCompleted) showToast('Task done · +10 XP')
   }
 
   const togglePick = (id) => {
@@ -393,7 +393,7 @@ export default function App() {
       return { ...prev, journal: j }
     })
     close()
-    showToast(text ? 'Journal saved ✓' : 'Entry deleted')
+    showToast(text ? 'Journal saved' : 'Entry deleted')
   }
 
   // ── CLASS ────────────────────────────────────────────────────────────────
@@ -406,7 +406,7 @@ export default function App() {
     )
     setModal('classes')
     setEditCId(null)
-    showToast(editCId ? 'Class updated ✓' : 'Class added ✓')
+    showToast(editCId ? 'Class updated' : 'Class added')
   }
 
   const delClass = (id) => {
@@ -433,7 +433,7 @@ export default function App() {
     setState({ vacationMode: { active: true, startDate: start, endDate: end } })
     setVacationWarning({ open: false, taskCount: 0 })
     close()
-    showToast('Vacation scheduled ✓')
+    showToast('Vacation scheduled')
   }
 
   const deleteVacation = () => {
@@ -469,7 +469,7 @@ export default function App() {
       }
     })
     close()
-    showToast(data.semesterActive ? 'Semester saved ✓' : 'Semester updated')
+    showToast(data.semesterActive ? 'Semester saved' : 'Semester updated')
   }
 
   const clearSemester = () => {
@@ -488,7 +488,7 @@ export default function App() {
   const saveTarget = (date) => {
     setState({ targetDate: date })
     close()
-    showToast('Target updated ✓')
+    showToast('Target updated')
   }
 
   // ── EXPORT / IMPORT / DELETE ALL ─────────────────────────────────────────
@@ -498,7 +498,7 @@ export default function App() {
     try {
       const data = await importFromFile(file)
       setState(data)
-      showToast('Imported ✓')
+      showToast('Imported')
     } catch {
       showToast('Invalid file', 'err')
     }
@@ -532,7 +532,7 @@ export default function App() {
     const res = await saveName(name)
     if (res.error) { showToast('Could not save your name', 'err'); return }
     close()
-    showToast('Name updated ✓')
+    showToast('Name updated')
   }
 
   const completeOnboarding = (date, name) => {
@@ -620,7 +620,7 @@ export default function App() {
           const task = state.tasks.find((t) => t.id === focus?.taskId)
           setState((prev) => ({ ...prev, pomodoroSessions: [...(prev.pomodoroSessions || []), { id: uid(), startedAt: new Date(Date.now() - prev.timerPresets.focus * 60000).toISOString(), minutes: prev.timerPresets.focus, type: 'focus', taskId: task?.id, classId: task?.classId || undefined }] }))
           notify('Pomodoro complete', 'Great work. Time for a break.', 'pomodoro')
-          showToast('Session complete ✓')
+          showToast('Session complete')
         }}
         focus={focus}
         focusTasks={focusTasks}
@@ -655,8 +655,8 @@ export default function App() {
         <div className="hint-bar px-9 py-2 bg-zinc-900 border-b border-zinc-800 flex-shrink-0">
           <span className="font-sans text-[11px] text-zinc-500 tracking-wide font-bold">
             {view === 'micro'
-              ? '◀ ▶ navigate months · Esc back to year · click day for details & journal'
-              : '◀ ▶ change year · click month to zoom in'}
+              ? '← → change month · Esc back to year · select a day for details and journal'
+              : '← → change year · select a month to open it'}
           </span>
         </div>
 

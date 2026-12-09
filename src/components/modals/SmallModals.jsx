@@ -9,8 +9,9 @@ import { Btn, MTitle, MLabel, MRow } from '../common/Primitives.jsx'
 import { CATEGORIES, DAYS_SHORT } from '../../constants.js'
 import { daysLeft, fmtDate, todayKey } from '../../utils/date.js'
 import { buildInsights } from '../../utils/helpers.js'
+import { Clock, MapPin, Pencil, Target, X } from 'lucide-react'
 
-const INPUT = 'w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2.5 text-xs text-zinc-200 outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors font-sans box-border'
+const INPUT = 'w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-3 text-xs text-zinc-200 outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors font-sans box-border'
 
 // ─── Habit modal ──────────────────────────────────────────────────────────────
 export function HabitModal({ editId, initial, onClose, onSave }) {
@@ -57,7 +58,7 @@ export function HabitModal({ editId, initial, onClose, onSave }) {
             onClick={() => setDays((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]))}
             aria-pressed={days.includes(i)}
             aria-label={d}
-            className={`flex-1 py-1.5 rounded font-sans text-[10px] transition-colors duration-150 cursor-pointer border-none ${
+            className={`flex-1 py-2 rounded-md font-sans text-[11px] transition-colors duration-150 cursor-pointer border-none ${
               days.includes(i) ? 'bg-accent text-zinc-950 font-bold' : 'bg-zinc-900 text-zinc-400'
             }`}
           >
@@ -66,7 +67,7 @@ export function HabitModal({ editId, initial, onClose, onSave }) {
         ))}
       </div>
 
-      <div className="flex items-center gap-3 px-3.5 py-3 bg-zinc-900/60 border border-zinc-800 rounded-lg mb-5">
+      <div className="flex items-center gap-3 px-4 py-3 bg-zinc-900/60 border border-zinc-800 rounded-lg mb-5">
         <button
           type="button"
           role="switch"
@@ -84,7 +85,7 @@ export function HabitModal({ editId, initial, onClose, onSave }) {
           <p className="font-sans text-[13px] text-white font-bold">
             {scheduleLater ? 'Starts on a later date' : 'Starts today'}
           </p>
-          <p className="font-sans text-[11px] text-zinc-500 mt-0.5 leading-snug">
+          <p className="font-sans text-[11px] text-zinc-500 mt-1 leading-snug">
             {scheduleLater
               ? "For mid-year goals — it won't count against your streak until then."
               : 'Track it starting right away.'}
@@ -127,7 +128,7 @@ export function JournalModal({ date, initial, onClose, onSave }) {
         placeholder="How did today go? What did you learn? What are you grateful for?"
         className={`${INPUT} min-h-[200px] resize-y leading-relaxed`}
       />
-      <MRow className="mt-3.5">
+      <MRow className="mt-4">
         <Btn onClick={onClose} variant="ghost">CANCEL</Btn>
         <Btn onClick={() => onSave(text.trim())}>SAVE</Btn>
       </MRow>
@@ -142,8 +143,8 @@ export function TargetModal({ initial, onClose, onSave }) {
     <ModalShell onClose={onClose}>
       <MTitle>CHANGE TARGET DATE</MTitle>
       <CalPicker value={pick} onChange={setPick} label="SELECT YOUR TARGET DATE" />
-      {pick && <p className="font-sans text-[11px] text-emerald-500 my-3">{daysLeft(pick)} days from today</p>}
-      <MRow className="mt-3.5">
+      {pick && <p className="font-sans text-[11px] text-zinc-200 my-3">{daysLeft(pick)} days from today</p>}
+      <MRow className="mt-4">
         <Btn onClick={onClose} variant="ghost">CANCEL</Btn>
         <Btn onClick={() => onSave(pick)}>SAVE</Btn>
       </MRow>
@@ -157,13 +158,13 @@ export function VacationModal({ vm, initialStart, initialEnd, onClose, onSave, o
   const [end, setEnd] = useState(initialEnd || '')
   return (
     <ModalShell onClose={onClose}>
-      <MTitle>🏖 VACATION MODE</MTitle>
-      <p className="font-sans text-[10px] text-zinc-500 mb-4 leading-relaxed">
+      <MTitle>VACATION MODE</MTitle>
+      <p className="font-sans text-[11px] text-zinc-500 mb-4 leading-relaxed">
         Streaks are paused during vacation. Days in range show as dimmed with a gray border.
       </p>
       {vm.active && (
         <div className="bg-zinc-900/60 border border-zinc-800 rounded-lg p-3 mb-4">
-          <p className="font-sans text-[10px] text-zinc-500 tracking-wide">CURRENTLY ACTIVE</p>
+          <p className="font-sans text-[11px] text-zinc-500 tracking-wide">CURRENTLY ACTIVE</p>
           <p className="font-sans text-xs text-zinc-300 mt-1">{vm.startDate} → {vm.endDate}</p>
         </div>
       )}
@@ -184,9 +185,9 @@ export function VacationModal({ vm, initialStart, initialEnd, onClose, onSave, o
 export function ClassesModal({ classes, onClose, onAdd, onEdit, onDelete }) {
   return (
     <ModalShell onClose={onClose}>
-      <div className="flex items-center justify-between mb-[18px]">
+      <div className="flex items-center justify-between mb-5">
         <MTitle className="mb-0">MY CLASSES</MTitle>
-        <Btn onClick={onAdd} className="!px-3.5 !py-1.5 !text-[10px]">+ ADD</Btn>
+        <Btn onClick={onAdd} className="!px-4 !py-2 !text-[11px]">+ ADD</Btn>
       </div>
       {classes.length === 0 ? (
         <p className="font-sans text-[11px] text-zinc-500 text-center py-4 leading-relaxed tracking-wide">No classes yet</p>
@@ -197,25 +198,25 @@ export function ClassesModal({ classes, onClose, onAdd, onEdit, onDelete }) {
               <p className="font-sans text-xs text-zinc-200 font-bold">
                 {c.code} <span className="text-zinc-400 font-normal">{c.name}</span>
               </p>
-              {c.time && <p className="font-sans text-[10px] text-zinc-500 mt-0.5">🕐 {c.time}</p>}
-              {c.location && <p className="font-sans text-[10px] text-zinc-500 mt-0.5">📍 {c.location}</p>}
-              <p className="font-sans text-[10px] text-zinc-500 mt-1">
+              {c.time && <p className="font-sans text-[11px] text-zinc-500 mt-1"><Clock size={11} className="inline -mt-0.5 mr-1" aria-hidden="true" />{c.time}</p>}
+              {c.location && <p className="font-sans text-[11px] text-zinc-500 mt-1"><MapPin size={11} className="inline -mt-0.5 mr-1" aria-hidden="true" />{c.location}</p>}
+              <p className="font-sans text-[11px] text-zinc-500 mt-1">
                 {(c.days || []).map((d) => DAYS_SHORT[d]).join(' · ')}
               </p>
               {c.semesterId && (
-                <p className="font-sans text-[10px] text-emerald-500 mt-1">
+                <p className="font-sans text-[11px] text-zinc-200 mt-1">
                   {c.semesterId === 'spring-2026' ? 'Spring 2026' : c.semesterId}
                 </p>
               )}
             </div>
-            <div className="flex gap-1.5">
-              <button onClick={() => onEdit(c.id)} aria-label={`Edit ${c.name}`} className="font-sans text-[11px] px-1 py-0.5 rounded text-zinc-500 hover:text-zinc-200 bg-transparent border-none cursor-pointer">✎</button>
-              <button onClick={() => onDelete(c.id)} aria-label={`Delete ${c.name}`} className="font-sans text-[11px] px-1 py-0.5 rounded text-zinc-500 hover:text-red-400 bg-transparent border-none cursor-pointer">✕</button>
+            <div className="flex gap-2">
+              <button onClick={() => onEdit(c.id)} aria-label={`Edit ${c.name}`} className="tap-target font-sans text-[11px] px-1 py-1 rounded-md text-zinc-500 hover:text-zinc-200 bg-transparent border-none cursor-pointer"><Pencil size={14} aria-hidden="true" /></button>
+              <button onClick={() => onDelete(c.id)} aria-label={`Delete ${c.name}`} className="tap-target font-sans text-[11px] px-1 py-1 rounded-md text-zinc-500 hover:text-red-400 bg-transparent border-none cursor-pointer"><X size={14} aria-hidden="true" /></button>
             </div>
           </div>
         ))
       )}
-      <MRow className="mt-3.5">
+      <MRow className="mt-4">
         <Btn onClick={onClose} variant="ghost">CLOSE</Btn>
       </MRow>
     </ModalShell>
@@ -245,7 +246,7 @@ export function ClassFormModal({ editId, initial, semesters = [], currentSemeste
         id="class-semester"
         value={semesterId}
         onChange={(e) => setSemesterId(e.target.value)}
-        className={`${INPUT} mb-2.5 text-[13px]`}
+        className={`${INPUT} mb-3 text-[13px]`}
         disabled={!semesters.length}
       >
         {semesters.length === 0 && <option value={currentSemesterId}>Current semester</option>}
@@ -256,10 +257,10 @@ export function ClassFormModal({ editId, initial, semesters = [], currentSemeste
           </option>
         ))}
       </select>
-      <p className="font-sans text-[10px] text-zinc-500 mb-3">
+      <p className="font-sans text-[11px] text-zinc-500 mb-3">
         Choose which semester this class belongs to. It will only appear when that semester is selected.
       </p>
-      <div className="grid gap-2.5 mb-2.5" style={{ gridTemplateColumns: '1fr 2fr' }}>
+      <div className="grid gap-3 mb-3" style={{ gridTemplateColumns: '1fr 2fr' }}>
         <div>
           <MLabel htmlFor="class-code">CODE</MLabel>
           <input id="class-code" value={code} onChange={(e) => setCode(e.target.value)} placeholder="COP3502" className={`${INPUT} text-[13px]`} />
@@ -269,7 +270,7 @@ export function ClassFormModal({ editId, initial, semesters = [], currentSemeste
           <input id="class-name" autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Data Structures" className={`${INPUT} text-[13px]`} />
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-2.5 mb-2.5">
+      <div className="grid grid-cols-2 gap-3 mb-3">
         <div>
           <MLabel htmlFor="class-time">TIME</MLabel>
           <input id="class-time" value={time} onChange={(e) => setTime(e.target.value)} placeholder="9:00 - 10:15 AM" className={`${INPUT} text-[13px]`} />
@@ -280,12 +281,12 @@ export function ClassFormModal({ editId, initial, semesters = [], currentSemeste
         </div>
       </div>
       <MLabel htmlFor="class-link">COURSE LINK (OPTIONAL)</MLabel>
-      <input id="class-link" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://webcourses.ucf.edu/..." className={`${INPUT} mb-2.5 text-[13px]`} />
-      <p className="font-sans text-[10px] text-zinc-500 mb-4">
-        🔗 Link to Webcourses, Canvas, Blackboard, or any platform
+      <input id="class-link" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://webcourses.ucf.edu/..." className={`${INPUT} mb-3 text-[13px]`} />
+      <p className="font-sans text-[11px] text-zinc-500 mb-4">
+        Link to Webcourses, Canvas, Blackboard, or any platform
       </p>
       <MLabel>DAYS</MLabel>
-      <div role="group" aria-label="Days of week" className="flex gap-1.5 mb-5">
+      <div role="group" aria-label="Days of week" className="flex gap-2 mb-5">
         {DAYS_SHORT.map((d, i) => (
           <button
             key={i}
@@ -293,7 +294,7 @@ export function ClassFormModal({ editId, initial, semesters = [], currentSemeste
             onClick={() => setDays((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]))}
             aria-pressed={days.includes(i)}
             aria-label={d}
-            className={`flex-1 py-2.5 rounded-md font-sans text-[11px] font-bold transition-colors duration-150 cursor-pointer border-2 ${
+            className={`flex-1 py-3 rounded-md font-sans text-[11px] font-bold transition-colors duration-150 cursor-pointer border-2 ${
               days.includes(i) ? 'border-accent bg-accent text-zinc-950' : 'border-zinc-800 bg-zinc-900 text-zinc-400'
             }`}
           >
@@ -316,16 +317,16 @@ export function InsightsModal({ state, onClose }) {
   const insights = buildInsights(state)
   return (
     <ModalShell onClose={onClose}>
-      <MTitle>📊 INSIGHTS</MTitle>
+      <MTitle>INSIGHTS</MTitle>
       {insights.length === 0 ? (
         <p className="font-sans text-[11px] text-zinc-500 mb-5">
           Complete more goals to unlock insights!
         </p>
       ) : (
         insights.map((ins, i) => (
-          <div key={i} className="bg-zinc-900/60 border border-zinc-800 rounded-lg p-3.5 mb-2.5">
-            <p className="font-sans text-xs text-zinc-300 mb-1.5">
-              {ins.icon} {ins.title}
+          <div key={i} className="bg-zinc-900/60 border border-zinc-800 rounded-lg p-4 mb-3">
+            <p className="font-sans text-xs text-zinc-300 mb-2">
+              {ins.title}
             </p>
             <p className="font-sans text-[11px] text-zinc-400 leading-relaxed">{ins.text}</p>
           </div>
@@ -387,12 +388,12 @@ export function FirstTimeSetup({ initialName, onComplete, onSignIn, signedInEmai
       role="dialog"
       aria-modal="true"
       aria-labelledby="first-time-title"
-      className="fixed inset-0 z-[200] bg-gradient-to-b from-zinc-950 to-black flex flex-col items-center p-5 overflow-auto"
+      className="fixed inset-0 z-[200] bg-zinc-950 flex flex-col items-center p-5 overflow-auto"
     >
       {/* my-auto centers when it fits but keeps the top reachable when it doesn't. */}
       <div className="max-w-[440px] w-full text-center my-auto py-4">
-        <div className="text-[40px] mb-3" aria-hidden="true">🎯</div>
-        <h1 id="first-time-title" className="font-sans text-2xl font-black tracking-wide text-white mb-2">
+        <Target size={36} strokeWidth={1.5} className="mx-auto mb-3 text-zinc-300" aria-hidden="true" />
+        <h1 id="first-time-title" className="font-sans text-2xl font-bold tracking-wide text-white mb-2">
           WELCOME TO WHAT-TO-DO
         </h1>
         <p className="text-base text-zinc-300 leading-relaxed mb-5">
@@ -417,12 +418,12 @@ export function FirstTimeSetup({ initialName, onComplete, onSignIn, signedInEmai
         </div>
 
         <div className="mb-5">
-          <p className="font-sans text-[11px] tracking-wider text-zinc-500 mb-2.5 font-bold text-left">
+          <p className="font-sans text-[11px] tracking-wider text-zinc-500 mb-3 font-bold text-left">
             SELECT YOUR GOAL DATE
           </p>
           <CalPicker value={goalDate} onChange={setGoalDate} />
           {goalDate && (
-            <p className="font-sans text-[13px] text-emerald-500 mt-2.5 font-bold">
+            <p className="font-sans text-[13px] text-zinc-200 mt-3 font-bold">
               {daysLeft(goalDate)} days from today
             </p>
           )}
@@ -431,7 +432,7 @@ export function FirstTimeSetup({ initialName, onComplete, onSignIn, signedInEmai
         <button
           onClick={() => goalDate && name.trim() && onComplete(goalDate, name)}
           disabled={!goalDate || !name.trim()}
-          className={`px-10 py-3 border-none rounded-lg font-sans text-[13px] tracking-wider font-black transition-colors duration-150 ${
+          className={`px-10 py-3 border-none rounded-lg font-sans text-[13px] tracking-wider font-bold transition-colors duration-150 ${
             goalDate && name.trim() ? 'bg-accent hover:bg-zinc-200 text-zinc-950 cursor-pointer' : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
           }`}
         >

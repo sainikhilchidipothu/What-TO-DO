@@ -4,6 +4,7 @@
 
 import { useEffect } from 'react'
 import { playChime } from '../../utils/helpers.js'
+import { TreePalm, TriangleAlert } from 'lucide-react'
 
 // ── Vacation-with-pending-tasks warning ────────────────────────────────────
 export function VacationTasksWarning({ onClose, onConfirm, taskCount }) {
@@ -13,7 +14,7 @@ export function VacationTasksWarning({ onClose, onConfirm, taskCount }) {
     <Backdrop onClose={onClose}>
       <WarningCard borderColor="border-red-500">
         <div className="text-center mb-6">
-          <div className="text-[56px] mb-4" aria-hidden="true">⚠️</div>
+          <TriangleAlert size={40} strokeWidth={1.5} className="mx-auto mb-4 text-red-400" aria-hidden="true" />
           <h2 id="modal-title" className="font-sans text-2xl text-red-500 mb-3 font-bold tracking-wide">
             PENDING WORK DETECTED
           </h2>
@@ -41,7 +42,7 @@ export function TaskVacationWarning({ onClose, onConfirm, taskDate }) {
     <Backdrop onClose={onClose}>
       <WarningCard borderColor="border-zinc-500">
         <div className="text-center mb-6">
-          <div className="text-[56px] mb-4" aria-hidden="true">🏖</div>
+          <TreePalm size={40} strokeWidth={1.5} className="mx-auto mb-4 text-zinc-300" aria-hidden="true" />
           <h2 id="modal-title" className="font-sans text-2xl text-zinc-200 mb-3 font-bold tracking-wide">
             VACATION PERIOD
           </h2>
@@ -69,7 +70,7 @@ export function DeleteWarningModal({ onClose, onConfirm }) {
     <Backdrop onClose={onClose} strong>
       <WarningCard borderColor="border-red-500" borderWidth="border-[5px]" maxWidth="max-w-[520px]" padding="p-10">
         <div className="text-center mb-7">
-          <div className="text-7xl mb-5" aria-hidden="true">⚠️</div>
+          <TriangleAlert size={48} strokeWidth={1.5} className="mx-auto mb-5 text-red-400" aria-hidden="true" />
           <h2 id="modal-title" className="font-sans text-[26px] text-red-500 mb-4 font-bold tracking-wide">
             DELETE ALL DATA?
           </h2>
@@ -78,7 +79,7 @@ export function DeleteWarningModal({ onClose, onConfirm }) {
           </p>
           <div className="text-left mx-auto my-5 max-w-[300px]">
             {['Goals & Habits', 'Tasks', 'Journal Entries', 'Class Schedule', 'Semester Setup', 'Vacation History', 'All Progress'].map((item) => (
-              <div key={item} className="flex items-center gap-2.5 mb-2">
+              <div key={item} className="flex items-center gap-3 mb-2">
                 <div className="w-1.5 h-1.5 bg-red-500 rounded-full" />
                 <span className="font-sans text-sm text-zinc-200">{item}</span>
               </div>
@@ -127,7 +128,7 @@ function ActionRow({ children }) {
 }
 
 function LightBtn({ onClick, children, size = 'md' }) {
-  const sizing = size === 'lg' ? 'px-8 py-4 text-sm tracking-wide' : 'px-7 py-3.5 text-[13px] tracking-wide'
+  const sizing = size === 'lg' ? 'px-8 py-4 text-sm tracking-wide' : 'px-7 py-4 text-[13px] tracking-wide'
   return (
     <button onClick={onClick} className={`${sizing} bg-white hover:bg-zinc-200 text-black border-none rounded-lg cursor-pointer font-sans font-bold transition-colors duration-150`}>
       {children}
@@ -137,7 +138,7 @@ function LightBtn({ onClick, children, size = 'md' }) {
 
 function DangerBtn({ onClick, children, color }) {
   return (
-    <button onClick={onClick} className={`px-7 py-3.5 bg-zinc-900 border-2 rounded-lg cursor-pointer font-sans text-[13px] font-bold tracking-wide transition-colors duration-150 ${color}`}>
+    <button onClick={onClick} className={`px-7 py-4 bg-zinc-900 border-2 rounded-lg cursor-pointer font-sans text-[13px] font-bold tracking-wide transition-colors duration-150 ${color}`}>
       {children}
     </button>
   )

@@ -9,7 +9,7 @@ import { MONTHS } from '../../constants.js'
 import { AccountMenu } from './AccountMenu.jsx'
 
 const ICON_BTN = 'inline-flex items-center justify-center w-9 h-9 rounded-lg bg-transparent border border-transparent text-zinc-300 hover:bg-zinc-800 hover:text-white cursor-pointer transition-colors duration-150'
-const PILL_BTN = 'inline-flex items-center h-9 px-3.5 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white cursor-pointer font-sans text-xs font-bold transition-colors duration-150'
+const PILL_BTN = 'inline-flex items-center h-9 px-4 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white cursor-pointer font-sans text-xs font-bold transition-colors duration-150'
 
 function Chevron({ dir }) {
   return (
@@ -41,7 +41,7 @@ export function AppHeader({
       {/* Period navigation */}
       <div className="flex items-center gap-1 min-w-0">
         <button onClick={onPrev} aria-label={`Previous ${unit}`} title={`Previous ${unit}`} className={ICON_BTN}><Chevron dir="left" /></button>
-        <h1 className="calendar-title font-sans font-black text-xl text-white truncate px-1 min-w-0">
+        <h1 className="calendar-title font-sans font-bold text-xl text-white truncate px-1 min-w-0">
           {isMonth ? <>{MONTHS[calM]} <span className="text-zinc-400">{calY}</span></> : <>{calY} <span className="hidden sm:inline text-zinc-400 font-bold text-base">Overview</span></>}
         </h1>
         <button onClick={onNext} aria-label={`Next ${unit}`} title={`Next ${unit}`} className={ICON_BTN}><Chevron dir="right" /></button>
@@ -51,7 +51,7 @@ export function AppHeader({
 
       <div className="flex-1" />
 
-      <div className="view-switch flex items-center p-0.5 rounded-lg border border-zinc-700 bg-zinc-950/70" role="group" aria-label="Calendar view">
+      <div className="view-switch flex items-center p-1 rounded-lg border border-zinc-700 bg-zinc-950/70" role="group" aria-label="Calendar view">
         {[['macro', 'Year'], ['micro', 'Month']].map(([id, label]) => (
           <button
             key={id}
@@ -69,11 +69,10 @@ export function AppHeader({
           <circle cx="9" cy="9" r="5.5" /><path d="m13.5 13.5 3.5 3.5" />
         </svg>
         Search
-        <kbd className="font-sans text-[10px] text-zinc-500 border border-zinc-700 rounded px-1 py-px">⌘K</kbd>
       </button>
 
       {account.configured && !account.user && (
-        <button onClick={onSignIn} className="sign-in-button hidden sm:inline-flex items-center h-9 px-4 rounded-lg bg-accent text-zinc-950 hover:brightness-90 border-none cursor-pointer font-sans text-xs font-black transition-all duration-150">
+        <button onClick={onSignIn} className="sign-in-button hidden sm:inline-flex items-center h-9 px-4 rounded-lg bg-accent text-zinc-950 hover:brightness-90 border-none cursor-pointer font-sans text-xs font-bold transition-all duration-150">
           Sign in
         </button>
       )}

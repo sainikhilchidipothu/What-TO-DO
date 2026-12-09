@@ -7,14 +7,14 @@ export const DAYS_FULL  = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday
 export const MONTHS     = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 export const CATEGORIES = {
-  health:   'Health 🏃',
-  study:    'Study 📚',
-  work:     'Work 💼',
-  social:   'Social 👥',
-  personal: 'Personal 🎯',
-  creative: 'Creative 🎨',
-  finance:  'Finance 💰',
-  home:     'Home 🏠',
+  health:   'Health',
+  study:    'Study',
+  work:     'Work',
+  social:   'Social',
+  personal: 'Personal',
+  creative: 'Creative',
+  finance:  'Finance',
+  home:     'Home',
 }
 
 export const CAT_COLORS = {

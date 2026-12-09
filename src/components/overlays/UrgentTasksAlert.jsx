@@ -1,3 +1,4 @@
+import { TriangleAlert } from 'lucide-react'
 export function UrgentTasksAlert({ urgentTasks, onDismiss }) {
   if (!urgentTasks.length) return null
 
@@ -9,7 +10,7 @@ export function UrgentTasksAlert({ urgentTasks, onDismiss }) {
     >
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-xl" aria-hidden="true">⚠️</span>
+          <TriangleAlert size={18} className="text-red-400" aria-hidden="true" />
           <h3 className="font-sans text-[13px] font-bold text-red-500 tracking-wide">
             URGENT: {urgentTasks.length} TASK{urgentTasks.length !== 1 ? 'S' : ''}
           </h3>
@@ -29,14 +30,14 @@ export function UrgentTasksAlert({ urgentTasks, onDismiss }) {
           const hoursLeft = Math.ceil((due - new Date()) / (1000 * 60 * 60))
           const overdue = due <= new Date()
           return (
-            <div key={task.id} className="px-3 py-2 mb-1.5 bg-zinc-950/60 border border-zinc-800 rounded-md">
-              <p className="font-sans text-xs text-white mb-0.5">{task.name}</p>
-              <p className="font-sans text-[10px] text-red-500">{overdue ? 'OVERDUE · needs attention' : `${hoursLeft}h left`}</p>
+            <div key={task.id} className="px-3 py-2 mb-2 bg-zinc-950/60 border border-zinc-800 rounded-md">
+              <p className="font-sans text-xs text-white mb-1">{task.name}</p>
+              <p className="font-sans text-[11px] text-red-500">{overdue ? 'OVERDUE · needs attention' : `${hoursLeft}h left`}</p>
             </div>
           )
         })}
         {urgentTasks.length > 3 && (
-          <p className="font-sans text-[10px] text-zinc-500 text-center mt-1">
+          <p className="font-sans text-[11px] text-zinc-500 text-center mt-1">
             +{urgentTasks.length - 3} more
           </p>
         )}
@@ -44,7 +45,7 @@ export function UrgentTasksAlert({ urgentTasks, onDismiss }) {
 
       <button
         onClick={onDismiss}
-        className="w-full py-2.5 bg-red-500 hover:bg-red-400 text-white border-none rounded-md cursor-pointer font-sans text-[11px] font-bold tracking-wide transition-colors duration-150"
+        className="w-full py-3 bg-red-500 hover:bg-red-400 text-white border-none rounded-md cursor-pointer font-sans text-[11px] font-bold tracking-wide transition-colors duration-150"
       >
         GOT IT
       </button>

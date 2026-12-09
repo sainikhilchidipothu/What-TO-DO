@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 
 test('top three, focus mode and end-of-day review', async ({ page }) => {
   await page.getByRole('button', { name: "Add Write essay to today's top three" }).click()
-  await expect(page.getByText("★ TODAY'S 1: 0/1 DONE")).toBeVisible()
+  await expect(page.getByText("TODAY'S 1: 0/1 DONE")).toBeVisible()
 
   await page.getByRole('button', { name: /focus mode/i }).click()
   const dialog = page.getByRole('dialog', { name: 'Focus mode' })
@@ -28,7 +28,7 @@ test('top three, focus mode and end-of-day review', async ({ page }) => {
   await dialog.getByRole('button', { name: /mark done/i }).click()
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
-  await expect(page.getByText("★ TODAY'S 1: 1/1 DONE · 🔥 1-DAY STREAK")).toBeVisible()
+  await expect(page.getByText("TODAY'S 1: 1/1 DONE · 1-DAY STREAK")).toBeVisible()
 
   await page.keyboard.press(process.platform === 'darwin' ? 'Meta+k' : 'Control+k')
   await page.getByRole('button', { name: 'End-of-day review' }).click()

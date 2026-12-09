@@ -16,7 +16,7 @@ export function IntroScreen({ targetDate, remaining, onContinue }) {
       role="dialog"
       aria-label="Welcome screen"
       style={{ transform: out ? 'translateY(-100%)' : 'translateY(0)' }}
-      className="fixed inset-0 z-[100] bg-gradient-to-b from-zinc-950 to-black flex flex-col items-center justify-center p-5 transition-transform duration-[550ms] ease-[cubic-bezier(0.7,0,0.3,1)]"
+      className="fixed inset-0 z-[100] bg-zinc-950 flex flex-col items-center justify-center p-5 transition-transform duration-[550ms] ease-[cubic-bezier(0.7,0,0.3,1)]"
     >
       <p className="font-sans text-xs tracking-[0.5em] text-zinc-500 mb-3 font-bold">
         TARGET · {targetDate}
@@ -30,7 +30,7 @@ export function IntroScreen({ targetDate, remaining, onContinue }) {
       <button
         onClick={go}
         autoFocus
-        className="px-16 py-4 bg-accent hover:bg-zinc-200 text-zinc-950 border-none rounded-lg cursor-pointer font-sans text-sm tracking-[0.4em] font-black transition-colors duration-150"
+        className="px-16 py-4 bg-accent hover:bg-zinc-200 text-zinc-950 border-none rounded-lg cursor-pointer font-sans text-sm tracking-[0.4em] font-bold transition-colors duration-150"
       >
         START
       </button>

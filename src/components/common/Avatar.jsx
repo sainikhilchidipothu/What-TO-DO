@@ -19,7 +19,7 @@ export function Avatar({ name, email, size = 'sm' }) {
   return (
     <span
       aria-hidden="true"
-      className={`${SIZES[size]} shrink-0 inline-flex items-center justify-center rounded-full bg-zinc-700 text-white font-sans font-black tracking-wide select-none`}
+      className={`${SIZES[size]} shrink-0 inline-flex items-center justify-center rounded-full bg-zinc-700 text-white font-sans font-bold tracking-wide select-none`}
     >
       {text || (
         <svg viewBox="0 0 24 24" className="w-1/2 h-1/2" fill="currentColor">

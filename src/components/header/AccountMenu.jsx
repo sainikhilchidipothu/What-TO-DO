@@ -74,23 +74,23 @@ export function AccountMenu({ account, onOpenAccount, onSignIn, onSignOut, onTod
         aria-expanded={open}
         aria-label={user ? `Account menu, signed in as ${email}` : 'Account menu'}
         title={user ? `${name || email} · ${sync.label}` : name || 'Menu'}
-        className={`account-button relative flex items-center rounded-full p-0.5 border-2 bg-transparent cursor-pointer transition-colors ${open ? 'border-zinc-400' : 'border-transparent hover:border-zinc-600'}`}
+        className={`account-button relative flex items-center rounded-full p-1 border-2 bg-transparent cursor-pointer transition-colors ${open ? 'border-zinc-400' : 'border-transparent hover:border-zinc-600'}`}
       >
         <Avatar name={name} email={user ? email : ''} />
         {sync && <span className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-zinc-900 ${sync.dot}`} aria-hidden="true" />}
       </button>
 
       {open && (
-        <div role="menu" aria-label="Account" className="absolute right-0 top-full mt-2 w-72 z-40 rounded-xl border border-zinc-700 bg-zinc-900 shadow-floating p-1.5 animate-slideUp">
+        <div role="menu" aria-label="Account" className="absolute right-0 top-full mt-2 w-72 z-40 rounded-xl border border-zinc-700 bg-zinc-900 shadow-floating p-2 animate-slideUp">
           {/* Identity */}
-          <div className="flex items-center gap-3 px-3 pt-2.5 pb-3">
+          <div className="flex items-center gap-3 px-3 pt-3 pb-3">
             <Avatar name={name} email={user ? email : ''} size="lg" />
             <div className="min-w-0">
-              <p className="font-sans text-sm font-black text-white truncate">{name || 'Hello there'}</p>
+              <p className="font-sans text-sm font-bold text-white truncate">{name || 'Hello there'}</p>
               {user ? (
                 <>
                   <p className="font-sans text-xs text-zinc-400 truncate">{email}</p>
-                  <p className="mt-0.5 flex items-center gap-1.5 font-sans text-[11px] text-zinc-500">
+                  <p className="mt-1 flex items-center gap-2 font-sans text-[11px] text-zinc-500">
                     <span className={`w-1.5 h-1.5 rounded-full ${sync.dot}`} aria-hidden="true" />{sync.label}
                   </p>
                 </>
@@ -101,8 +101,8 @@ export function AccountMenu({ account, onOpenAccount, onSignIn, onSignOut, onTod
           </div>
 
           {configured && !user && (
-            <div className="px-1.5 pb-2">
-              <button role="menuitem" onClick={run(onSignIn)} className="w-full py-2.5 rounded-lg bg-accent text-zinc-950 hover:brightness-90 border-none cursor-pointer font-sans text-xs font-black transition-all focus:outline-none focus:ring-2 focus:ring-zinc-400">
+            <div className="px-2 pb-2">
+              <button role="menuitem" onClick={run(onSignIn)} className="w-full py-3 rounded-lg bg-accent text-zinc-950 hover:brightness-90 border-none cursor-pointer font-sans text-xs font-bold transition-all focus:outline-none focus:ring-2 focus:ring-zinc-400">
                 Sign in to sync across devices
               </button>
             </div>

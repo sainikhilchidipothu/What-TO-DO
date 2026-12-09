@@ -30,7 +30,7 @@ export function Heatmap({ history, habits, year }) {
       <p className="font-sans text-[11px] text-zinc-500 tracking-wider mb-3 font-bold">
         ACTIVITY {year}
       </p>
-      <div className="flex flex-wrap gap-[3px]">
+      <div className="flex flex-wrap gap-1">
         {cells.map((c, i) =>
           c === null ? (
             <div key={i} className="w-3 h-3" />
@@ -39,15 +39,15 @@ export function Heatmap({ history, habits, year }) {
               key={i}
               title={`${c.k} · ${c.done} done`}
               style={{ background: col(c.pct) }}
-              className="w-3 h-3 rounded border border-zinc-800"
+              className="w-3 h-3 rounded-md border border-zinc-800"
             />
           )
         )}
       </div>
-      <div className="flex gap-4 mt-3.5 flex-wrap">
+      <div className="flex gap-4 mt-4 flex-wrap">
         {[['#79a887', '100%'], ['#c0a35e', '50%+'], ['#c27676', '<50%'], ['#2b2b2b', 'None']].map(([bg, l]) => (
-          <div key={l} className="flex items-center gap-1.5">
-            <div style={{ background: bg }} className="w-2.5 h-2.5 rounded border border-zinc-800" />
+          <div key={l} className="flex items-center gap-2">
+            <div style={{ background: bg }} className="w-2.5 h-2.5 rounded-md border border-zinc-800" />
             <span className="font-sans text-[11px] text-zinc-400 font-medium">{l}</span>
           </div>
         ))}

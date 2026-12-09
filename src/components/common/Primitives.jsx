@@ -2,7 +2,7 @@
 // Primitives reused across modals and the rest of the app.
 
 const BTN_BASE =
-  'px-5 py-2.5 rounded-lg font-sans text-xs tracking-[0.16em] font-black uppercase transition-all duration-150 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer'
+  'px-5 py-3 rounded-lg font-sans text-xs tracking-[0.16em] font-bold uppercase transition-all duration-150 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer'
 
 const BTN_VARIANTS = {
   primary: 'bg-accent text-zinc-950 hover:bg-zinc-200',
@@ -26,7 +26,7 @@ export function Btn({ children, onClick, disabled, variant = 'primary', classNam
 
 export function MTitle({ children, className = '' }) {
   return (
-    <h2 className={`font-sans font-black text-lg tracking-[0.16em] text-white mb-5 ${className}`}>
+    <h2 className={`font-sans font-bold text-lg tracking-[0.16em] text-white mb-5 ${className}`}>
       {children}
     </h2>
   )
@@ -34,14 +34,14 @@ export function MTitle({ children, className = '' }) {
 
 export function MLabel({ children, className = '', htmlFor }) {
   return (
-    <label htmlFor={htmlFor} className={`block font-sans text-xs tracking-[0.2em] font-black text-zinc-300 mb-2 uppercase ${className}`}>
+    <label htmlFor={htmlFor} className={`block font-sans text-xs tracking-[0.2em] font-bold text-zinc-300 mb-2 uppercase ${className}`}>
       {children}
     </label>
   )
 }
 
 export function MRow({ children, className = '' }) {
-  return <div className={`flex gap-2.5 justify-end ${className}`}>{children}</div>
+  return <div className={`flex gap-3 justify-end ${className}`}>{children}</div>
 }
 
 export function IconBtn({ children, onClick, ariaLabel, active = false, className = '', title }) {
@@ -51,7 +51,7 @@ export function IconBtn({ children, onClick, ariaLabel, active = false, classNam
       aria-label={ariaLabel}
       aria-pressed={active}
       title={title}
-      className={`tap-target font-sans text-[11px] px-1.5 py-0.5 rounded transition-colors duration-150 cursor-pointer bg-transparent border-none ${
+      className={`tap-target font-sans text-[11px] px-2 py-1 rounded-md transition-colors duration-150 cursor-pointer bg-transparent border-none ${
         active ? 'text-accent' : 'text-zinc-500 hover:text-zinc-200'
       } ${className}`}
     >

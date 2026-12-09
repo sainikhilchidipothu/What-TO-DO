@@ -3,12 +3,13 @@
 // Semester-aware: class indicators only appear on in-semester days.
 
 import { useState } from 'react'
-import { compBg, compColor, getTaskPriorityColor } from '../../theme.js'
+import { compBg, compColor } from '../../theme.js'
 import { CAT_COLORS, DAYS_SHORT } from '../../constants.js'
 import { isOverdue, isVacDay, todayKey } from '../../utils/date.js'
 import { getDayPreview, hasClassOnDay } from '../../utils/semester.js'
 import { habitAppliesOn } from '../../utils/helpers.js'
 import { tasksOnDate } from '../../utils/roadmap.js'
+import { BookOpen, Check, Repeat, Target, TreePalm } from 'lucide-react'
 
 export function MicroView({ year, month, state, onToggle, onJournal }) {
   const [sel, setSel] = useState(todayKey())
@@ -54,9 +55,6 @@ export function MicroView({ year, month, state, onToggle, onJournal }) {
             const hasClass = hasClassOnDay(k, state.classes, state)
             const dayTasks = preview.tasks.filter((t) => !t.done)
             const taskCount = dayTasks.length
-            const highestPriorityTask = dayTasks.length > 0
-              ? dayTasks.reduce((max, t) => (t.tier > max.tier ? t : max), dayTasks[0])
-              : null
             const hasJournal = preview.hasJournal
 
             if (isVac) {
@@ -70,7 +68,7 @@ export function MicroView({ year, month, state, onToggle, onJournal }) {
                   className={`calendar-day-cell w-full rounded-xl cursor-pointer px-2 py-3 flex flex-col items-center border-4 opacity-50 relative transition-all duration-150 ${isSel ? 'bg-zinc-800' : 'bg-zinc-900'}`}
                 >
                   <span className="font-sans font-bold text-2xl text-zinc-400">{d}</span>
-                  <span className="font-sans text-[13px] text-zinc-500 mt-0.5" aria-hidden="true">🏖</span>
+                  <TreePalm size={14} className="text-zinc-500 mt-1" aria-hidden="true" />
                 </button>
               )
             }
@@ -86,7 +84,7 @@ export function MicroView({ year, month, state, onToggle, onJournal }) {
                 style={{ background: bg, borderColor: border }}
                 className="calendar-day-cell w-full rounded-xl cursor-pointer px-2 py-2 flex flex-col items-center border-4 relative transition-all duration-150"
               >
-                {isTar && <div className="absolute top-0.5 left-0.5 text-base" aria-hidden="true">🎯</div>}
+                {isTar && <Target size={14} className="absolute top-1 left-1 text-zinc-300" aria-hidden="true" />}
                 <span
                   style={{ color: isTar ? '#f4f4f5' : done > 0 ? compColor(pct) : undefined }}
                   className={`font-sans font-bold text-2xl leading-none ${!isTar && !(done > 0) ? (isSel ? 'text-white' : isTod ? 'text-white' : 'text-zinc-400') : ''}`}
@@ -99,12 +97,12 @@ export function MicroView({ year, month, state, onToggle, onJournal }) {
                   </span>
                 )}
                 <div className="calendar-day-footer absolute inset-x-1 bottom-1 flex justify-center items-center gap-1">
-                  {hasClass && <div className="text-[10px]" aria-hidden="true">📚</div>}
+                  {hasClass && <BookOpen size={12} className="text-zinc-400" aria-hidden="true" />}
                   {taskCount > 0 && (
                     <div
                       title={`${taskCount} task${taskCount !== 1 ? 's' : ''} scheduled`}
                       className="task-day-badge"
-                      style={{ borderColor: getTaskPriorityColor(highestPriorityTask.tier) }}
+                      style={{ borderColor: '#8e8e93' }}
                     >
                       TASK{taskCount > 1 ? ` ${taskCount}` : ''}
                     </div>
@@ -121,22 +119,18 @@ export function MicroView({ year, month, state, onToggle, onJournal }) {
           {[
             ['#79a887', 'All done'],
             ['#c0a35e', '50%+ done'],
-            ['#c27676', '<50%'],
-            ['#fff', 'Journal 📝'],
-            ['📚', 'Class 📚'],
-            ['#c27676', 'High priority'],
-            ['#c0a35e', 'Medium priority'],
-            ['#79a887', 'Low priority'],
+            ['#c27676', 'Under 50%'],
+            ['class', 'Class'],
             ['border:#666', 'Vacation'],
           ].map(([c, l]) => {
             const isVacLegend = c.startsWith('border')
-            const isClassEmoji = c === '📚'
+            const isClassEmoji = c === 'class'
             return (
               <div key={l} className="flex items-center gap-2">
                 {isVacLegend ? (
-                  <div className="w-3 h-3 rounded bg-zinc-900 border-2 border-zinc-600 opacity-50" />
+                  <div className="w-3 h-3 rounded-md bg-zinc-900 border-2 border-zinc-600 opacity-50" />
                 ) : isClassEmoji ? (
-                  <div className="text-xs" aria-hidden="true">📚</div>
+                  <BookOpen size={12} className="text-zinc-400" aria-hidden="true" />
                 ) : (
                   <div style={{ background: c }} className="w-3 h-3 rounded-full border-2 border-zinc-900" />
                 )}
@@ -149,18 +143,18 @@ export function MicroView({ year, month, state, onToggle, onJournal }) {
 
       {/* Detail panel */}
       <div className="micro-detail w-80 flex-shrink-0">
-        <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 sticky top-0 shadow-panel">
+        <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 sticky top-0">
           <p className="font-sans text-[11px] text-zinc-500 tracking-wider mb-2 font-bold">
             SELECTED DAY
           </p>
           <p className="font-sans font-bold text-[19px] text-white mb-2">
             {new Date(sel + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}
           </p>
-          {selVac && <p className="font-sans text-sm text-zinc-300 mb-3">🏖 Vacation Day</p>}
+          {selVac && <p className="font-sans text-sm text-zinc-300 mb-3">Vacation day</p>}
 
           {selPct != null && (
             <div className="mb-4">
-              <div className="flex justify-between mb-1.5">
+              <div className="flex justify-between mb-2">
                 <span className="font-sans text-[11px] text-zinc-500 tracking-wide font-bold">GOALS</span>
                 <span style={{ color: pColor }} className="font-sans text-[13px] font-bold">
                   {selDone}/{selGoals.length} · {selPct}%
@@ -171,9 +165,9 @@ export function MicroView({ year, month, state, onToggle, onJournal }) {
                 aria-valuenow={selPct}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                className="h-[5px] bg-zinc-800 rounded"
+                className="h-[5px] bg-zinc-800 rounded-md"
               >
-                <div style={{ width: `${selPct}%`, background: pColor }} className="h-[5px] rounded transition-[width] duration-300" />
+                <div style={{ width: `${selPct}%`, background: pColor }} className="h-[5px] rounded-md transition-[width] duration-300" />
               </div>
             </div>
           )}
@@ -190,13 +184,13 @@ export function MicroView({ year, month, state, onToggle, onJournal }) {
                     aria-label={`${done ? 'Mark not done' : 'Mark done'}: ${h.name}`}
                     aria-pressed={done}
                     style={{ borderLeftColor: done ? col : 'transparent' }}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg border-none cursor-pointer mb-1.5 text-left transition-all duration-150 border-l-4 ${done ? 'bg-zinc-800' : 'bg-zinc-900/60'}`}
+                    className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg border-none cursor-pointer mb-2 text-left transition-all duration-150 border-l-4 ${done ? 'bg-zinc-800' : 'bg-zinc-900/60'}`}
                   >
                     <div
                       style={{ borderColor: done ? col : '#52525b', background: done ? col : 'transparent' }}
-                      className="w-[18px] h-[18px] rounded flex-shrink-0 border-[3px] flex items-center justify-center transition-all duration-150"
+                      className="w-[18px] h-[18px] rounded-md flex-shrink-0 border-[3px] flex items-center justify-center transition-all duration-150"
                     >
-                      {done && <span className="text-[11px] text-zinc-950 font-bold">✓</span>}
+                      {done && <Check size={12} strokeWidth={3} className="text-zinc-950" />}
                     </div>
                     <span className={`font-sans text-sm font-semibold ${done ? 'text-zinc-300 line-through' : 'text-zinc-300'}`}>
                       {h.name}
@@ -209,18 +203,18 @@ export function MicroView({ year, month, state, onToggle, onJournal }) {
 
           {selTasks.length > 0 && (
             <div className="mb-4">
-              <p className="font-sans text-[11px] text-zinc-500 tracking-wide mb-2.5 font-bold">TASKS DUE</p>
+              <p className="font-sans text-[11px] text-zinc-500 tracking-wide mb-3 font-bold">TASKS DUE</p>
               {selTasks.map((t) => {
                 const tc = [null, '#79a887', '#c0a35e', '#c27676'][t.tier]
                 const overdue = isOverdue(t.occurrenceDue || t.due, t.done)
                 return (
-                  <div key={t.id} className="bg-zinc-800/60 rounded-lg px-3 py-2.5 mb-1.5 flex items-center gap-2.5 border border-zinc-800">
+                  <div key={t.id} className="bg-zinc-800/60 rounded-lg px-3 py-3 mb-2 flex items-center gap-3 border border-zinc-800">
                     <div aria-hidden="true" style={{ background: overdue ? '#c27676' : tc }} className="w-[7px] h-[7px] rounded-full flex-shrink-0" />
                     <p className={`font-sans text-[13px] flex-1 font-semibold ${t.done ? 'text-zinc-500 line-through' : overdue ? 'text-[#e0a0a0]' : 'text-zinc-300'}`}>
                       {t.name}
                     </p>
-                    {overdue && <span className="text-[10px] text-[#e0a0a0] font-black">LATE</span>}
-                    {t.recurringInstance && <span className="text-[10px] text-accent font-black">↻</span>}
+                    {overdue && <span className="text-[11px] text-[#e0a0a0] font-bold">LATE</span>}
+                    {t.recurringInstance && <Repeat size={12} className="text-zinc-400" aria-label="Recurring" />}
                   </div>
                 )
               })}
@@ -235,16 +229,16 @@ export function MicroView({ year, month, state, onToggle, onJournal }) {
                 state.journal[sel] ? 'border-zinc-500 bg-zinc-800 text-zinc-200' : 'border-zinc-700 bg-transparent text-zinc-500'
               }`}
             >
-              {state.journal[sel] ? '📝 EDIT JOURNAL' : '📝 WRITE JOURNAL'}
+              {state.journal[sel] ? 'EDIT JOURNAL' : 'WRITE JOURNAL'}
             </button>
           ) : (
             <div className="w-full py-3 border-2 border-zinc-800 rounded-lg bg-zinc-950/60 font-sans text-xs tracking-wider font-bold text-zinc-500 text-center">
-              📝 JOURNAL (FUTURE DATE)
+              JOURNAL (FUTURE DATE)
             </div>
           )}
 
           {selGoals.length === 0 && selTasks.length === 0 && !selVac && (
-            <p className="font-sans text-[13px] text-zinc-500 text-center py-3.5 mt-2.5">
+            <p className="font-sans text-[13px] text-zinc-500 text-center py-4 mt-3">
               Nothing scheduled
             </p>
           )}

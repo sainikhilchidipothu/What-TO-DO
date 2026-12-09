@@ -9,6 +9,7 @@ import { VacationWidget } from './VacationWidget.jsx'
 import { Heatmap } from './Heatmap.jsx'
 import { GoalsList } from './GoalsList.jsx'
 import { TasksList } from './TasksList.jsx'
+import { X } from 'lucide-react'
 
 export function Sidebar({
   state,
@@ -56,24 +57,24 @@ export function Sidebar({
       <button
         onClick={onOpenTarget}
         aria-label="Change target date"
-        className="px-[22px] py-[18px] border-b border-zinc-800 cursor-pointer bg-zinc-900 hover:bg-zinc-800/70 w-full border-x-0 border-t-0 text-left transition-colors duration-150"
+        className="px-6 py-5 border-b border-zinc-800 cursor-pointer bg-zinc-900 hover:bg-zinc-800/70 w-full border-x-0 border-t-0 text-left transition-colors duration-150"
       >
         <p className="font-sans text-[11px] tracking-wider text-zinc-500 mb-1 font-bold">
           TIME REMAINING
         </p>
         <p className="font-sans font-black text-4xl text-white">{remaining} DAYS</p>
-        <p className="font-sans text-[11px] text-zinc-400 mt-0.5 tracking-wide font-medium">
-          {vm.active ? `🏖 VACATION ACTIVE ${vm.startDate} → ${vm.endDate}` : 'click to change target'}
+        <p className="font-sans text-[11px] text-zinc-400 mt-1 tracking-wide font-medium">
+          {vm.active ? `Vacation: ${vm.startDate} → ${vm.endDate}` : 'click to change target'}
         </p>
       </button>
 
       {/* XP & Level */}
-      <div className="px-[18px] py-3.5 border-b border-zinc-800 bg-zinc-950/50">
+      <div className="px-5 py-4 border-b border-zinc-800 bg-zinc-950/50">
         <div className="mb-2">
           <p className="font-sans text-[11px] tracking-wide text-zinc-500 font-bold">
             LEVEL {state.level}
           </p>
-          <p className="font-sans text-[11px] text-zinc-400 mt-0.5 font-medium">{state.xp % 100} / 100 XP</p>
+          <p className="font-sans text-[11px] text-zinc-400 mt-1 font-medium">{state.xp % 100} / 100 XP</p>
         </div>
         <div
           role="progressbar"
@@ -98,7 +99,7 @@ export function Sidebar({
             role="tab"
             aria-selected={sideTab === t}
             onClick={() => setSideTab(t)}
-            className={`flex-1 py-3.5 border-none border-b-4 cursor-pointer font-sans text-xs tracking-wider font-bold bg-transparent transition-all duration-150 ${
+            className={`flex-1 py-4 border-none border-b-4 cursor-pointer font-sans text-xs tracking-wider font-bold bg-transparent transition-all duration-150 ${
               sideTab === t ? 'text-white border-accent' : 'text-zinc-500 border-transparent'
             }`}
           >
@@ -110,7 +111,7 @@ export function Sidebar({
       {/* Tab body */}
       <div className="bg-zinc-900">
         {sideTab === 'today' ? (
-          <div className="p-4 flex flex-col gap-3.5">
+          <div className="p-4 flex flex-col gap-4">
             <Pomodoro presets={state.timerPresets} setPresets={onSetTimerPresets} onSessionComplete={onPomodoroComplete} focus={focus} focusTasks={focusTasks} onFocusChange={onFocusChange} onCompleteTask={onToggleTask} />
             <ClassToday classes={state.classes} state={state} onManage={onOpenClasses} onManageSemester={onOpenSemester} />
             <SemesterWidget state={state} onManage={onOpenSemester} />
@@ -158,7 +159,7 @@ export function Sidebar({
           aria-label="Close navigation"
           className="sticky bottom-4 right-4 ml-auto flex w-12 h-12 rounded-full bg-zinc-800 border-2 border-zinc-600 text-white cursor-pointer text-xl items-center justify-center"
         >
-          ✕
+          <X size={20} aria-hidden="true" />
         </button>
       )}
     </aside>

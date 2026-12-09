@@ -35,8 +35,8 @@ export function RoadmapModal({ state, onClose, onSaveGrade, onSaveReview }) {
         {['review', 'grades', 'focus'].map((key) => <button key={key} onClick={() => setTab(key)} role="tab" aria-selected={tab === key} className={`px-3 py-2 rounded-lg text-[11px] font-bold ${tab === key ? 'bg-accent text-zinc-950' : 'bg-zinc-800 text-zinc-300'}`}>{key.toUpperCase()}</button>)}
       </div>
       {tab === 'review' && <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3"><div className="bg-zinc-900 rounded-lg p-3"><p className="text-zinc-400 text-[10px]">COMPLETED TASKS</p><b className="text-2xl">{summary.completedTasks}</b></div><div className="bg-zinc-900 rounded-lg p-3"><p className="text-zinc-400 text-[10px]">GOAL CHECK-INS</p><b className="text-2xl">{summary.completedGoals}</b></div></div>
-        {streaks.length > 0 && <div className="bg-zinc-900 rounded-lg p-3"><p className="text-zinc-400 text-[10px] mb-2">STREAK HEALTH</p>{streaks.slice(0, 5).map((habit) => <p key={habit.id} className="text-xs mb-1"><span className={habit.current ? 'text-emerald-300' : 'text-red-300'}>{habit.current ? '●' : '○'} {habit.name}</span><span className="float-right text-zinc-400">{habit.current ? `${habit.current} day streak` : 'broken'} · best {habit.best}</span></p>)}</div>}
+        <div className="grid grid-cols-2 gap-3"><div className="bg-zinc-900 rounded-lg p-3"><p className="text-zinc-400 text-[11px]">COMPLETED TASKS</p><b className="text-2xl">{summary.completedTasks}</b></div><div className="bg-zinc-900 rounded-lg p-3"><p className="text-zinc-400 text-[11px]">GOAL CHECK-INS</p><b className="text-2xl">{summary.completedGoals}</b></div></div>
+        {streaks.length > 0 && <div className="bg-zinc-900 rounded-lg p-3"><p className="text-zinc-400 text-[11px] mb-2">STREAK HEALTH</p>{streaks.slice(0, 5).map((habit) => <p key={habit.id} className="text-xs mb-1"><span className={habit.current ? 'text-zinc-200' : 'text-red-300'}>{habit.current ? '●' : '○'} {habit.name}</span><span className="float-right text-zinc-400">{habit.current ? `${habit.current} day streak` : 'broken'} · best {habit.best}</span></p>)}</div>}
         <MLabel htmlFor="wins">TOP THREE WINS (ONE PER LINE)</MLabel><textarea id="wins" value={wins} onChange={(e) => setWins(e.target.value)} className={`${INPUT} min-h-20`} />
         <MLabel htmlFor="next-week">NEXT-WEEK PLAN</MLabel><textarea id="next-week" value={nextWeek} onChange={(e) => setNextWeek(e.target.value)} className={`${INPUT} min-h-20`} />
         <MRow><Btn onClick={saveReview}>SAVE REVIEW</Btn></MRow>
@@ -49,15 +49,15 @@ export function RoadmapModal({ state, onClose, onSaveGrade, onSaveReview }) {
         {gpa.byClass.filter((x) => x.percent > 0).map((x) => <p key={x.classId} className="text-xs text-zinc-300">{x.name}: {(x.percent * 100).toFixed(0)}% ({x.points.toFixed(1)})</p>)}
       </div>}
       {tab === 'focus' && <div className="space-y-4">
-        <div className="bg-zinc-900 rounded-lg p-3"><p className="text-zinc-400 text-[10px]">FOCUS TIME THIS WEEK</p><b className="text-2xl">{hrs(focus.total)}</b></div>
+        <div className="bg-zinc-900 rounded-lg p-3"><p className="text-zinc-400 text-[11px]">FOCUS TIME THIS WEEK</p><b className="text-2xl">{hrs(focus.total)}</b></div>
         <div className="flex items-end gap-2 h-28" aria-label="Focus time per day">
           {focus.byDay.map((d) => <div key={d.date} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-            <span className="text-[10px] text-zinc-400">{d.minutes ? hrs(d.minutes) : ''}</span>
-            <div className="w-full rounded bg-accent" style={{ height: `${(d.minutes / peak) * 70}%`, minHeight: d.minutes ? 4 : 1, opacity: d.minutes ? 1 : 0.15 }} />
-            <span className="text-[10px] text-zinc-500">{new Date(`${d.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short' })}</span>
+            <span className="text-[11px] text-zinc-400">{d.minutes ? hrs(d.minutes) : ''}</span>
+            <div className="w-full rounded-md bg-accent" style={{ height: `${(d.minutes / peak) * 70}%`, minHeight: d.minutes ? 4 : 1, opacity: d.minutes ? 1 : 0.15 }} />
+            <span className="text-[11px] text-zinc-500">{new Date(`${d.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short' })}</span>
           </div>)}
         </div>
-        {[['BY TASK', focus.byTask], ['BY CLASS', focus.byClass]].map(([label, rows]) => rows.length > 0 && <div key={label}><p className="text-zinc-400 text-[10px] mb-2">{label}</p>{rows.slice(0, 5).map((x) => <div key={x.id} className="flex justify-between bg-zinc-900 rounded-lg px-3 py-2 text-xs mb-1"><span className="truncate">{x.name}</span><strong>{hrs(x.minutes)}</strong></div>)}</div>)}
+        {[['BY TASK', focus.byTask], ['BY CLASS', focus.byClass]].map(([label, rows]) => rows.length > 0 && <div key={label}><p className="text-zinc-400 text-[11px] mb-2">{label}</p>{rows.slice(0, 5).map((x) => <div key={x.id} className="flex justify-between bg-zinc-900 rounded-lg px-3 py-2 text-xs mb-1"><span className="truncate">{x.name}</span><strong>{hrs(x.minutes)}</strong></div>)}</div>)}
         {!focus.total && <p className="text-zinc-500 text-xs">Start a Pomodoro, or open focus mode on a task, to see your focus time here.</p>}
       </div>}
     </ModalShell>

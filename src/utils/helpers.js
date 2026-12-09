@@ -64,7 +64,7 @@ export const buildInsights = (state) => {
   const avgs = dayT.map((t, i) => (dayC[i] > 0 ? t / dayC[i] : 0))
   const best = avgs.indexOf(Math.max(...avgs))
   if (avgs[best] > 0) {
-    res.push({ icon: '📅', title: 'Best Day', text: `You perform best on ${DAYS_FULL[best]}s` })
+    res.push({ title: 'Best Day', text: `You perform best on ${DAYS_FULL[best]}s` })
   }
 
   const top = state.habits
@@ -73,7 +73,7 @@ export const buildInsights = (state) => {
     .sort((a, b) => b.best - a.best)
 
   if (top[0]) {
-    res.push({ icon: '⭐', title: 'Top Goal', text: `"${top[0].name}" — ${top[0].best}-day best streak` })
+    res.push({ title: 'Top Goal', text: `"${top[0].name}" — ${top[0].best}-day best streak` })
   }
 
   const perf = Object.keys(state.history).filter((k) => {
@@ -83,7 +83,7 @@ export const buildInsights = (state) => {
   }).length
 
   if (perf > 0) {
-    res.push({ icon: '🔥', title: 'Perfect Days', text: `${perf} days with 100% completion` })
+    res.push({ title: 'Perfect Days', text: `${perf} days with 100% completion` })
   }
 
   return res
