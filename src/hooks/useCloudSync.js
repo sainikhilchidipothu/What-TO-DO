@@ -1,17 +1,22 @@
 // Keeps localStorage (via useAppState) in step with the user's cloud row.
 // localStorage is always the working copy; the cloud only engages when signed
 // in. lastSyncedJson holds the state we last pushed or pulled (as key-sorted
-// JSON) so we only push real changes and don't bounce a pulled update straight
-// back up. The device also remembers which account it last synced with, so
-// reopening the app reconciles quietly; we only ask the user how to combine
-// data when a device's existing data has never been synced with this account.
+// JSON). It is the common base for a three-way merge, so edits made on two
+// devices at once are combined instead of one overwriting the other. Writes
+// are conditional on the row's updated_at, so a stale device can never
+// overwrite newer cloud data; it re-reads, merges and tries again.
+// The device also remembers which account it last synced with, so reopening
+// the app reconciles quietly; we only ask the user how to combine data when a
+// device's existing data has never been synced with this account.
 
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { fetchCloudState, pushCloudState } from '../lib/cloud.js'
-import { mergeStates, reconcileAction, stableStringify, stateFingerprint } from '../utils/mergeState.js'
+import { merge3, mergeStates, reconcileAction, stableStringify, stateFingerprint, syncRound } from '../utils/mergeState.js'
 import { normalizeState, loadSyncMeta, saveSyncMeta } from '../utils/storage.js'
 
 const PUSH_DEBOUNCE_MS = 1500
+// shortcut: polls instead of Supabase Realtime; switch to a realtime channel if 30s feels slow.
+const PULL_INTERVAL_MS = 30000
 
 export function useCloudSync({ configured, user, state, setState }) {
   const [status, setStatus] = useState('idle') // idle | syncing | synced | error
@@ -20,6 +25,10 @@ export function useCloudSync({ configured, user, state, setState }) {
   const ready = useRef(false) // true once the initial reconcile has settled
   const [reconciled, setReconciled] = useState(false) // render-visible mirror of ready
   const pushTimer = useRef(null)
+  const stateRef = useRef(state)
+  stateRef.current = state
+  const busy = useRef(false)
+  const rerun = useRef(false)
 
   // Record that this device and the cloud now hold `synced` for this user.
   const markSynced = useCallback((userId, synced) => {
@@ -33,6 +42,37 @@ export function useCloudSync({ configured, user, state, setState }) {
     markSynced(userId, next)
     setState(() => next)
   }, [setState, markSynced])
+
+  // ── One sync round: pull, merge, push. Only one runs at a time. ──────────
+  const syncNow = useCallback(async () => {
+    if (!configured || !user || !ready.current || conflict) return
+    if (busy.current) { rerun.current = true; return }
+    busy.current = true
+    try {
+      const local = stateRef.current
+      const next = await syncRound({
+        local,
+        baseJson: lastSyncedJson.current,
+        fetch: () => fetchCloudState(user.id),
+        push: (data, expected) => { setStatus('syncing'); return pushCloudState(user.id, data, expected) },
+        normalize: normalizeState,
+      })
+      if (next) {
+        markSynced(user.id, next)
+        if (next !== local) {
+          // Keep any edit made while this round was in flight (local is its base).
+          setState((prev) => (prev === local ? next : normalizeState(merge3(local, prev, next))))
+        }
+      }
+      setStatus('synced')
+    } catch (e) {
+      console.warn('Cloud sync failed:', e)
+      setStatus('error')
+    } finally {
+      busy.current = false
+      if (rerun.current) { rerun.current = false; syncNow() }
+    }
+  }, [configured, user, conflict, setState, markSynced])
 
   // ── Initial reconcile when a user signs in ───────────────────────────────
   useEffect(() => {
@@ -49,7 +89,7 @@ export function useCloudSync({ configured, user, state, setState }) {
     setStatus('syncing')
     ;(async () => {
       try {
-        const raw = await fetchCloudState(user.id)
+        const { data: raw } = await fetchCloudState(user.id)
         if (cancelled) return
         const cloud = raw && normalizeState(raw)
         const action = reconcileAction({ local: state, cloud, meta: loadSyncMeta(), userId: user.id })
@@ -88,41 +128,25 @@ export function useCloudSync({ configured, user, state, setState }) {
     if (!configured || !user || !ready.current || conflict) return
     if (stableStringify(state) === lastSyncedJson.current) return
     clearTimeout(pushTimer.current)
-    pushTimer.current = setTimeout(async () => {
-      try {
-        setStatus('syncing')
-        await pushCloudState(user.id, state)
-        markSynced(user.id, state)
-        setStatus('synced')
-      } catch (e) {
-        console.warn('Cloud push failed:', e)
-        setStatus('error')
-      }
-    }, PUSH_DEBOUNCE_MS)
+    pushTimer.current = setTimeout(syncNow, PUSH_DEBOUNCE_MS)
     return () => clearTimeout(pushTimer.current)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state, configured, user?.id, conflict])
+  }, [state, configured, user, conflict, syncNow])
 
-  // ── Pull on focus to pick up edits made on another device ────────────────
+  // ── Pull edits from other devices: on focus, on return, and every 30s while visible ──
   useEffect(() => {
     if (!configured || !user) return
-    const onFocus = async () => {
-      if (!ready.current || conflict) return
-      try {
-        const raw = await fetchCloudState(user.id)
-        if (!raw) return
-        const cloud = normalizeState(raw)
-        const cloudJson = stableStringify(cloud)
-        if (cloudJson !== lastSyncedJson.current && cloudJson !== stableStringify(state)) {
-          applyRemote(user.id, cloud)
-        }
-      } catch {
-        /* offline or transient — keep working locally */
-      }
+    const onVisible = () => { if (document.visibilityState === 'visible') syncNow() }
+    const id = setInterval(onVisible, PULL_INTERVAL_MS)
+    window.addEventListener('focus', syncNow)
+    window.addEventListener('online', syncNow)
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      clearInterval(id)
+      window.removeEventListener('focus', syncNow)
+      window.removeEventListener('online', syncNow)
+      document.removeEventListener('visibilitychange', onVisible)
     }
-    window.addEventListener('focus', onFocus)
-    return () => window.removeEventListener('focus', onFocus)
-  }, [configured, user, conflict, state, applyRemote])
+  }, [configured, user, syncNow])
 
   // ── Resolve the login-time conflict ──────────────────────────────────────
   const resolveConflict = useCallback(async (choice) => {

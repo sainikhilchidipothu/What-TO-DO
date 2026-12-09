@@ -5,24 +5,43 @@ import { supabase } from './supabase.js'
 
 const TABLE = 'user_state'
 
-/** Returns the user's stored state object, or null if they have no row yet. */
+/** Returns { data, updatedAt } for the user's row, or { data: null, updatedAt: null } if there is none. */
 export async function fetchCloudState(userId) {
   const { data, error } = await supabase
     .from(TABLE)
-    .select('data')
+    .select('data, updated_at')
     .eq('user_id', userId)
     .maybeSingle()
   if (error) throw error
-  return data?.data ?? null
+  return { data: data?.data ?? null, updatedAt: data?.updated_at ?? null }
 }
 
-/** Upserts the user's full state blob. */
-export async function pushCloudState(userId, state) {
-  const { error } = await supabase
+/**
+ * Writes the user's full state blob.
+ * expectedUpdatedAt makes the write conditional, so two devices cannot silently
+ * overwrite each other: pass the updated_at you last read (null when there was
+ * no row). Returns false when someone else wrote first; the caller re-reads,
+ * merges and tries again. Leave it undefined for an unconditional write.
+ */
+export async function pushCloudState(userId, state, expectedUpdatedAt) {
+  const row = { user_id: userId, data: state, updated_at: new Date().toISOString() }
+  if (expectedUpdatedAt === undefined) {
+    const { error } = await supabase.from(TABLE).upsert(row, { onConflict: 'user_id' })
+    if (error) throw error
+    return true
+  }
+  if (expectedUpdatedAt === null) {
+    const { error } = await supabase.from(TABLE).insert(row)
+    if (error?.code === '23505') return false // another device created the row first
+    if (error) throw error
+    return true
+  }
+  const { data, error } = await supabase
     .from(TABLE)
-    .upsert(
-      { user_id: userId, data: state, updated_at: new Date().toISOString() },
-      { onConflict: 'user_id' },
-    )
+    .update(row)
+    .eq('user_id', userId)
+    .eq('updated_at', expectedUpdatedAt)
+    .select('user_id')
   if (error) throw error
+  return data.length > 0
 }

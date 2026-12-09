@@ -36,6 +36,73 @@ export function mergeStates(local, cloud) {
   }
 }
 
+const same = (a, b) => stableStringify(a) === stableStringify(b)
+const isPlain = (v) => v && typeof v === 'object' && !Array.isArray(v)
+const isIdList = (v) => Array.isArray(v) && v.every((x) => isPlain(x) && x.id != null)
+
+// Merge keyed entries (object keys, or ids in a list) against the common base.
+// A side that deleted an entry it had not otherwise changed wins over the other
+// side keeping it untouched; an edit on one side wins over a delete on the other.
+function mergeEntries(baseMap, localMap, remoteMap, order) {
+  const out = []
+  for (const key of order) {
+    const inB = baseMap.has(key), inL = localMap.has(key), inR = remoteMap.has(key)
+    const b = baseMap.get(key), l = localMap.get(key), r = remoteMap.get(key)
+    if (inB && !inL && (!inR || same(r, b))) continue // deleted here
+    if (inB && !inR && (!inL || same(l, b))) continue // deleted on the other device
+    if (!inL) { out.push([key, r]); continue }
+    if (!inR) { out.push([key, l]); continue }
+    out.push([key, merge3(b, l, r)])
+  }
+  return out
+}
+
+/**
+ * Three-way merge of two edited copies of the state against the copy both
+ * started from (the last synced state). Changes and deletions from both
+ * devices survive; where both changed the same field, this device wins.
+ */
+export function merge3(base, local, remote) {
+  if (same(local, remote)) return local
+  if (base !== undefined && same(local, base)) return remote
+  if (base !== undefined && same(remote, base)) return local
+  if (isPlain(local) && isPlain(remote)) {
+    const b = isPlain(base) ? base : {}
+    const order = [...new Set([...Object.keys(local), ...Object.keys(remote), ...Object.keys(b)])]
+    const entries = mergeEntries(new Map(Object.entries(b)), new Map(Object.entries(local)), new Map(Object.entries(remote)), order)
+    return Object.fromEntries(entries)
+  }
+  if (isIdList(local) && isIdList(remote)) {
+    const byId = (list) => new Map(list.map((x) => [x.id, x]))
+    const b = isIdList(base) ? base : []
+    const order = [...new Set([...local, ...remote, ...b].map((x) => x.id))]
+    return mergeEntries(byId(b), byId(local), byId(remote), order).map(([, v]) => v)
+  }
+  return local
+}
+
+/**
+ * One pull-merge-push round. fetch() returns { data, updatedAt }; push(state,
+ * expectedUpdatedAt) returns false when another device wrote first, and the
+ * round then re-reads and re-merges (up to 3 tries). Returns the state that is
+ * now in the cloud, or null when nothing changed on either side.
+ */
+export async function syncRound({ local, baseJson, fetch, push, normalize = (s) => s }) {
+  const localJson = stableStringify(local)
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const { data: raw, updatedAt } = await fetch()
+    const cloud = raw ? normalize(raw) : null
+    const cloudJson = cloud ? stableStringify(cloud) : null
+    const localChanged = localJson !== baseJson
+    const remoteChanged = cloudJson !== null && cloudJson !== baseJson
+    if (!localChanged && !remoteChanged) return null
+    const base = baseJson ? JSON.parse(baseJson) : undefined
+    const next = remoteChanged ? (localChanged ? normalize(merge3(base, local, cloud)) : cloud) : local
+    if (stableStringify(next) === cloudJson || (await push(next, updatedAt))) return next
+  }
+  throw new Error('Sync gave up after 3 conflicting writes')
+}
+
 /** True when a state carries no user-created content worth preserving. */
 export function isEmptyState(s) {
   if (!s) return true
