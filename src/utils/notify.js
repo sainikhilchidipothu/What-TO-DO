@@ -18,5 +18,6 @@ export async function notify(title, body, tag) {
 export function askPermissionOnFirstClick() {
   if (!('Notification' in window) || Notification.permission !== 'default') return
   const ask = () => Notification.requestPermission().catch(() => {})
-  document.addEventListener('pointerdown', ask, { once: true })
+  // 'click', not 'pointerdown': a touch pointerdown does not count as a user gesture on mobile.
+  document.addEventListener('click', ask, { once: true })
 }
