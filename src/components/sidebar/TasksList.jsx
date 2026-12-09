@@ -13,6 +13,9 @@ export function TasksList({
   onEdit,
   onDelete,
   onToggle,
+  picks = [],
+  pickStreak = 0,
+  onTogglePick,
 }) {
   const [search, setSearch] = useState('')
   const [tierF, setTierF] = useState('all')
@@ -23,7 +26,9 @@ export function TasksList({
   const today = todayKey()
   const isDone = (task) => taskDoneOnDate(task, today)
   const filtered = [...tasks]
-    .sort((a, b) => (isDone(a) === isDone(b) ? new Date(a.due) - new Date(b.due) : isDone(a) ? 1 : -1))
+    .sort((a, b) => (isDone(a) !== isDone(b) ? (isDone(a) ? 1 : -1)
+      : picks.includes(a.id) !== picks.includes(b.id) ? (picks.includes(a.id) ? -1 : 1)
+      : new Date(a.due) - new Date(b.due)))
     .filter((t) => {
       const done = isDone(t)
       const ov = isOverdue(taskDueOnDate(t, today), done, now)
@@ -42,6 +47,7 @@ export function TasksList({
   const hiddenCompleted = Math.max(0, 5 - pending.length)
   const tasksToShow = showCompleted ? filtered : [...pending, ...completed.slice(0, hiddenCompleted)]
 
+  const picksDone = picks.filter((id) => tasks.some((t) => t.id === id && isDone(t))).length
   const selectCls = 'bg-zinc-950 border border-zinc-800 text-zinc-400 rounded px-1.5 py-1 text-[11px] outline-none cursor-pointer'
 
   return (
@@ -55,6 +61,16 @@ export function TasksList({
         >
           +
         </button>
+      </div>
+
+      <div className="px-4 py-2.5 border-b border-zinc-900 bg-zinc-900/60 font-sans text-[11px] font-bold tracking-wide">
+        {picks.length ? (
+          <p className={picksDone === picks.length ? 'text-emerald-400' : 'text-zinc-300'}>
+            ★ TODAY'S {picks.length}: {picksDone}/{picks.length} DONE{pickStreak > 0 ? ` · 🔥 ${pickStreak}-DAY STREAK` : ''}
+          </p>
+        ) : pending.length > 0 ? (
+          <p className="text-zinc-400">★ Star up to 3 tasks that must get done today.</p>
+        ) : null}
       </div>
 
       <div className="px-3 py-2.5 flex gap-1.5 border-b border-zinc-900 bg-zinc-900/60">
@@ -146,6 +162,16 @@ export function TasksList({
                     )}
                   </div>
                 </div>
+                {(!done || picks.includes(t.id)) && (
+                  <button
+                    onClick={() => onTogglePick(t.id)}
+                    aria-label={picks.includes(t.id) ? `Remove ${t.name} from today's top three` : `Add ${t.name} to today's top three`}
+                    aria-pressed={picks.includes(t.id)}
+                    className={`text-sm px-0.5 bg-transparent border-none cursor-pointer ${picks.includes(t.id) ? 'text-amber-300' : 'text-zinc-600 hover:text-zinc-300'}`}
+                  >
+                    {picks.includes(t.id) ? '★' : '☆'}
+                  </button>
+                )}
                 <div aria-hidden="true" style={{ background: tierCol }} className="w-2 h-2 rounded-full flex-shrink-0" />
                 <button onClick={() => onDelete(t.id)} aria-label={`Delete ${t.name}`} className="font-sans text-[11px] px-1 py-0.5 rounded text-zinc-500 hover:text-red-400 bg-transparent border-none cursor-pointer transition-colors">✕</button>
               </div>

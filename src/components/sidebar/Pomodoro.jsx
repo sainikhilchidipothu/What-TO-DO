@@ -5,7 +5,8 @@
 // Date.now() avoids that, and persisting to localStorage keeps it running
 // across reloads and navigation.
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 
 const TIMER_KEY = 'what-to-do-pomodoro'
 
@@ -38,7 +39,9 @@ const beep = () => {
   } catch { /* noop */ }
 }
 
-export function Pomodoro({ presets, setPresets, onSessionComplete }) {
+// focus: { taskId } while focus mode is open, else null. Focus mode portals this
+// same component full screen, so there is still only one running timer.
+export function Pomodoro({ presets, setPresets, onSessionComplete, focus, focusTasks = [], onFocusChange, onCompleteTask }) {
   // timer: { type, running, endsAt (ms when running, else null), remaining (secs when paused) }
   const [timer, setTimer] = useState(() => {
     const saved = loadTimer()
@@ -72,6 +75,13 @@ export function Pomodoro({ presets, setPresets, onSessionComplete }) {
     }
   }, [])
 
+  useEffect(() => {
+    if (!focus) return
+    const onKey = (e) => { if (e.key === 'Escape') onFocusChange(null) }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [focus, onFocusChange])
+
   const secs = running && endsAt != null
     ? Math.max(0, Math.round((endsAt - Date.now()) / 1000))
     : remaining
@@ -84,7 +94,7 @@ export function Pomodoro({ presets, setPresets, onSessionComplete }) {
       firedForRef.current = endsAt
       const nxt = type === 'focus' ? 'shortBreak' : 'focus'
       setTimer({ type: nxt, running: false, endsAt: null, remaining: presets[nxt] * 60 })
-      onSessionComplete?.()
+      onSessionComplete?.(type)
       beep()
     }
   })
@@ -125,8 +135,8 @@ export function Pomodoro({ presets, setPresets, onSessionComplete }) {
     if (!running && key === type) setTimer((prev) => ({ ...prev, remaining: v * 60 }))
   }
 
-  return (
-    <div className="bg-zinc-800/50 border border-zinc-700 rounded-xl p-5">
+  const timerCard = (
+    <div className="bg-zinc-800/50 border border-zinc-700 rounded-xl p-5 w-full">
       <div className="flex gap-2 mb-[18px]">
         {[['focus', 'FOCUS'], ['shortBreak', 'BREAK']].map(([k, l]) => (
           <button
@@ -216,5 +226,56 @@ export function Pomodoro({ presets, setPresets, onSessionComplete }) {
         ))}
       </div>
     </div>
+  )
+
+  if (!focus) {
+    return (
+      <div className="flex flex-col gap-2">
+        {timerCard}
+        <button
+          onClick={() => onFocusChange({ taskId: focusTasks[0]?.id || '' })}
+          className="w-full py-2.5 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-300 hover:text-white font-sans text-[12px] tracking-wide font-bold cursor-pointer"
+        >
+          ⛶ FOCUS MODE
+        </button>
+      </div>
+    )
+  }
+
+  const task = focusTasks.find((t) => t.id === focus.taskId)
+  return createPortal(
+    <div role="dialog" aria-modal="true" aria-label="Focus mode" className="fixed inset-0 z-[60] bg-zinc-950 flex flex-col items-center justify-center gap-6 p-6 overflow-y-auto">
+      <div className="w-full max-w-sm text-center">
+        <p className="font-sans text-[11px] tracking-[0.3em] text-zinc-500 font-bold mb-2">WORKING ON</p>
+        <label htmlFor="focus-task" className="sr-only">Task to focus on</label>
+        <select
+          id="focus-task"
+          value={focus.taskId}
+          onChange={(e) => onFocusChange({ taskId: e.target.value })}
+          className="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-3 text-base text-white font-semibold text-center outline-none"
+        >
+          <option value="">Just focus (no task)</option>
+          {focusTasks.map((t) => <option key={t.id} value={t.id}>{t.picked ? '★ ' : ''}{t.name}</option>)}
+        </select>
+      </div>
+      <div className="w-full max-w-sm">{timerCard}</div>
+      <div className="flex gap-2.5 w-full max-w-sm">
+        {task && (
+          <button
+            onClick={() => { onCompleteTask(task.id); onFocusChange({ taskId: focusTasks.find((t) => t.id !== task.id)?.id || '' }) }}
+            className="flex-1 py-3 rounded-lg border-none bg-emerald-900/60 text-emerald-300 font-sans text-[12px] font-bold cursor-pointer"
+          >
+            ✓ MARK DONE
+          </button>
+        )}
+        <button
+          onClick={() => onFocusChange(null)}
+          className="flex-1 py-3 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-300 font-sans text-[12px] font-bold cursor-pointer"
+        >
+          EXIT (ESC)
+        </button>
+      </div>
+    </div>,
+    document.body,
   )
 }

@@ -50,6 +50,11 @@ import { CommandPalette } from './components/overlays/CommandPalette.jsx'
 import { AccountModal } from './components/account/AccountModal.jsx'
 import { ConflictModal } from './components/account/ConflictModal.jsx'
 import { notify } from './utils/notify.js'
+import { ShutdownModal } from './components/modals/ShutdownModal.jsx'
+import { topThreeStreak, unfinishedToday, moveToTomorrow } from './utils/lockin.js'
+
+// shutdown: fixed 8pm review time, make it a setting if people ask for another hour.
+const SHUTDOWN_HOUR = 20
 
 export default function App() {
   const [state, setState] = useAppState()
@@ -130,6 +135,7 @@ export default function App() {
   // Urgent alert dismiss
   const [urgentDismissed, setUrgentDismissed] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [focus, setFocus] = useState(null) // { taskId } while focus mode is open
 
   // Filter for goals
   const [catFilter, setCatFilter] = useState('all')
@@ -142,6 +148,14 @@ export default function App() {
   const activeClasses = state.classes.filter((c) => c.semesterId === state.currentSemesterId)
   const viewState = { ...state, classes: activeClasses }
   const semesters = state.semesters || []
+  const today = todayKey()
+  const picks = (state.dailyTop3?.[today] || []).filter((id) => state.tasks.some((t) => t.id === id))
+  const pickStreak = topThreeStreak(state.dailyTop3, state.tasks, today)
+  // Focus mode offers today's starred tasks first, then everything else still open.
+  const focusTasks = state.tasks
+    .filter((t) => !taskDoneOnDate(t, today))
+    .map((t) => ({ ...t, picked: picks.includes(t.id) }))
+    .sort((a, b) => b.picked - a.picked)
 
   useEffect(() => {
     const tick = async () => {
@@ -186,6 +200,23 @@ export default function App() {
     document.addEventListener('visibilitychange', onVisible)
     return () => { clearInterval(id); document.removeEventListener('visibilitychange', onVisible) }
   }, [state.tasks, state.classes])
+
+  // ── End-of-day review: opens once after SHUTDOWN_HOUR when tasks are still open ──
+  useEffect(() => {
+    const check = () => {
+      const day = todayKey()
+      if (state.onboarded === false || new Date().getHours() < SHUTDOWN_HOUR || state.lastShutdown === day) return
+      if (!unfinishedToday(state.tasks, day).length) return
+      setModal((m) => m || 'shutdown')
+      if (!sessionStorage.getItem(`shutdown:${day}`)) {
+        notify('Time to wrap up', 'Decide what happens to the tasks still open today.', `shutdown:${day}`)
+          .then((ok) => ok && sessionStorage.setItem(`shutdown:${day}`, '1'))
+      }
+    }
+    check()
+    const id = setInterval(check, 60000)
+    return () => clearInterval(id)
+  }, [state.tasks, state.lastShutdown, state.onboarded])
 
   // ── Modal helpers ────────────────────────────────────────────────────────
   const close = useCallback(() => { setModal(null); setEditId(null); setEditCId(null) }, [])
@@ -316,7 +347,7 @@ export default function App() {
         ...prev,
         tasks: prev.tasks.map((t) => {
           if (t.id !== id) return t
-          if (!t.recurring?.frequency) return { ...t, done: !t.done }
+          if (!t.recurring?.frequency) return { ...t, done: !t.done, doneAt: t.done ? null : todayKey() }
           const recurringDone = { ...(t.recurringDone || {}) }
           if (wasCompleted) delete recurringDone[occurrenceDate]
           else recurringDone[occurrenceDate] = true
@@ -327,6 +358,22 @@ export default function App() {
       }
     })
     if (!wasCompleted) showToast('+10 XP — task completed ✓')
+  }
+
+  const togglePick = (id) => {
+    if (!picks.includes(id) && picks.length >= 3) { showToast('Today already has 3. Unstar one first.', 'err'); return }
+    const next = picks.includes(id) ? picks.filter((x) => x !== id) : [...picks, id]
+    setState((prev) => ({ ...prev, dailyTop3: { ...(prev.dailyTop3 || {}), [today]: next } }))
+  }
+
+  const moveTasksToTomorrow = (ids) => {
+    setState((prev) => ({ ...prev, tasks: prev.tasks.map((t) => (ids.includes(t.id) ? moveToTomorrow(t, todayKey()) : t)) }))
+    showToast(ids.length > 1 ? `Moved ${ids.length} tasks to tomorrow` : 'Moved to tomorrow')
+  }
+
+  const finishShutdown = () => {
+    setState((prev) => ({ ...prev, lastShutdown: todayKey() }))
+    close()
   }
 
   const undoDelete = () => {
@@ -568,11 +615,19 @@ export default function App() {
         onEditTask={openTask}
         onDeleteTask={delTask}
         onToggleTask={togTask}
-        onPomodoroComplete={() => {
-          setState((prev) => ({ ...prev, pomodoroSessions: [...(prev.pomodoroSessions || []), { id: uid(), startedAt: new Date().toISOString(), minutes: prev.timerPresets.focus, type: 'focus' }] }))
+        onPomodoroComplete={(type) => {
+          if (type !== 'focus') { notify('Break over', 'Back to it.', 'pomodoro'); return }
+          const task = state.tasks.find((t) => t.id === focus?.taskId)
+          setState((prev) => ({ ...prev, pomodoroSessions: [...(prev.pomodoroSessions || []), { id: uid(), startedAt: new Date(Date.now() - prev.timerPresets.focus * 60000).toISOString(), minutes: prev.timerPresets.focus, type: 'focus', taskId: task?.id, classId: task?.classId || undefined }] }))
           notify('Pomodoro complete', 'Great work. Time for a break.', 'pomodoro')
           showToast('Session complete ✓')
         }}
+        focus={focus}
+        focusTasks={focusTasks}
+        onFocusChange={setFocus}
+        picks={picks}
+        pickStreak={pickStreak}
+        onTogglePick={togglePick}
       />
 
       <main className="app-main flex-1 flex flex-col overflow-hidden bg-zinc-950">
@@ -622,7 +677,7 @@ export default function App() {
       </main>
 
       {/* Overlays */}
-      {showUrgentAlert && <UrgentTasksAlert urgentTasks={urgentTasks} onDismiss={() => setUrgentDismissed(true)} />}
+      {showUrgentAlert && !focus && <UrgentTasksAlert urgentTasks={urgentTasks} onDismiss={() => setUrgentDismissed(true)} />}
       {hoverDate && <DayPreviewCard dateKey={hoverDate} state={state} position={hoverPos} />}
       {undoItem && <UndoToast item={undoItem} onUndo={undoDelete} onDismiss={() => setUndoItem(null)} />}
       <Toast toast={toast} />
@@ -707,6 +762,15 @@ export default function App() {
           onSave={saveUserName}
         />
       )}
+      {modal === 'shutdown' && (
+        <ShutdownModal
+          tasks={unfinishedToday(state.tasks, today)}
+          onDone={(id) => togTask(id)}
+          onMove={(id) => moveTasksToTomorrow([id])}
+          onMoveAll={() => moveTasksToTomorrow(unfinishedToday(state.tasks, today).map((t) => t.id))}
+          onFinish={finishShutdown}
+        />
+      )}
       {modal === 'roadmap' && <RoadmapModal state={state} onClose={close} onSaveGrade={saveGrade} onSaveReview={saveReview} />}
       {modal === 'account' && (
         <AccountModal
@@ -725,6 +789,8 @@ export default function App() {
         { label: 'New journal entry', shortcut: 'Ctrl+J', run: () => openJournal(todayKey()) },
         { label: 'Manage classes', run: () => setModal('classes') },
         { label: 'Weekly review and analytics', run: () => setModal('roadmap') },
+        { label: 'Focus mode', run: () => setFocus({ taskId: focusTasks[0]?.id || '' }) },
+        { label: 'End-of-day review', run: () => setModal('shutdown') },
       ]} />}
     </div>
   )

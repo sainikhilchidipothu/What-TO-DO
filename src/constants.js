@@ -50,6 +50,8 @@ export const DEFAULT_STATE = {
   pomodoroSessions: [], // { id, classId?, startedAt, minutes, type }
   grades: [], // { id, classId, assessment, score, maxScore, weight }
   weeklyReviews: {}, // { [weekStart]: { wins: [], nextWeek: '' } }
+  dailyTop3: {}, // { [dateKey]: [taskId] } — up to three must-do tasks per day
+  lastShutdown: '', // dateKey of the last finished end-of-day review
   history: {},
   journal: {},
   targetDate: '2026-08-31',

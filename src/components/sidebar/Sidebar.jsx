@@ -1,7 +1,7 @@
 // ─── Sidebar ──────────────────────────────────────────────────────────────────
 // Composes the left sidebar: countdown, XP bar, tabs, goals, tasks.
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Pomodoro } from './Pomodoro.jsx'
 import { ClassToday } from './ClassToday.jsx'
 import { SemesterWidget } from './SemesterWidget.jsx'
@@ -36,9 +36,16 @@ export function Sidebar({
   onDeleteTask,
   onToggleTask,
   onPomodoroComplete,
+  focus,
+  focusTasks,
+  onFocusChange,
+  picks,
+  pickStreak,
+  onTogglePick,
 }) {
   const [sideTab, setSideTab] = useState('today')
   const vm = state.vacationMode
+  useEffect(() => { if (focus) setSideTab('today') }, [focus])
 
   return (
     <aside
@@ -104,7 +111,7 @@ export function Sidebar({
       <div className="bg-zinc-900">
         {sideTab === 'today' ? (
           <div className="p-4 flex flex-col gap-3.5">
-            <Pomodoro presets={state.timerPresets} setPresets={onSetTimerPresets} onSessionComplete={onPomodoroComplete} />
+            <Pomodoro presets={state.timerPresets} setPresets={onSetTimerPresets} onSessionComplete={onPomodoroComplete} focus={focus} focusTasks={focusTasks} onFocusChange={onFocusChange} onCompleteTask={onToggleTask} />
             <ClassToday classes={state.classes} state={state} onManage={onOpenClasses} onManageSemester={onOpenSemester} />
             <SemesterWidget state={state} onManage={onOpenSemester} />
             <VacationWidget vm={vm} vacationHistory={state.vacationHistory} onManage={onOpenVacation} />
@@ -139,6 +146,9 @@ export function Sidebar({
         onEdit={onEditTask}
         onDelete={onDeleteTask}
         onToggle={onToggleTask}
+        picks={picks}
+        pickStreak={pickStreak}
+        onTogglePick={onTogglePick}
       />
 
       {/* Close button (mobile only — hamburger is in header) */}

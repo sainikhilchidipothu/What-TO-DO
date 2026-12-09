@@ -63,16 +63,6 @@ export function calculateGpa(grades, classes = []) {
   return { byClass, value: active.length ? active.reduce((sum, x) => sum + x.points, 0) / active.length : 0 }
 }
 
-export function weeklyClassMinutes(sessions, classes, start = weekStart()) {
-  const end = new Date(`${start}T12:00:00`)
-  end.setDate(end.getDate() + 7)
-  return classes.map((cls) => ({
-    classId: cls.id,
-    name: cls.name,
-    minutes: (sessions || []).filter((s) => s.classId === cls.id && new Date(s.startedAt) >= new Date(`${start}T00:00:00`) && new Date(s.startedAt) < end).reduce((sum, s) => sum + Number(s.minutes || 0), 0),
-  }))
-}
-
 export function reviewSummary(state, start = weekStart()) {
   const end = new Date(`${start}T12:00:00`)
   end.setDate(end.getDate() + 7)

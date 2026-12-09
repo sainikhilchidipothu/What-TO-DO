@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculateGpa, recurringDates, taskDoneOnDate, tasksOnDate, reviewSummary, weeklyClassMinutes } from '../utils/roadmap.js'
+import { calculateGpa, recurringDates, taskDoneOnDate, tasksOnDate, reviewSummary } from '../utils/roadmap.js'
 
 describe('roadmap helpers', () => {
   it('expands selected weekday recurrence', () => {
@@ -30,8 +30,5 @@ describe('roadmap helpers', () => {
   it('summarizes a review week', () => {
     const result = reviewSummary({ tasks: [{ done: true, due: '2026-09-08T12:00:00' }], history: { '2026-09-09': ['g'] }, weeklyReviews: {} }, '2026-09-07')
     expect(result).toMatchObject({ completedTasks: 1, completedGoals: 1 })
-  })
-  it('groups study minutes by class', () => {
-    expect(weeklyClassMinutes([{ classId: 'a', startedAt: '2026-09-08T10:00:00Z', minutes: 25 }], [{ id: 'a', name: 'Math' }], '2026-09-07')[0].minutes).toBe(25)
   })
 })

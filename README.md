@@ -27,6 +27,10 @@ A personal productivity tracker to keep your daily routine in one place. Goals, 
 - **Browser reminders** for due tasks, Pomodoro completion, and classes starting in 10 minutes
 - **Weekly review** with completed work, top-three wins, next-week planning, streak context, GPA, and study hours by class
 - **Command palette** with `Cmd/Ctrl+K` and a five-second undo for deletes
+- **Daily top three**: star up to three tasks that must get done today. The streak only grows on days when all of them are finished
+- **Focus mode**: a full-screen timer for one task, with everything else hidden. Mark the task done without leaving it
+- **End-of-day review**: at 8pm, every task still open today gets a decision: finish it or move it to tomorrow
+- **Focus stats**: hours of focus per day, per task and per class in the weekly review
 
 ## Tech Stack
 

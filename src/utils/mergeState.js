@@ -28,6 +28,7 @@ export function mergeStates(local, cloud) {
     journal: mergeByKey(local.journal, cloud.journal),
     history: mergeByKey(local.history, cloud.history),
     weeklyReviews: mergeByKey(local.weeklyReviews, cloud.weeklyReviews),
+    dailyTop3: mergeByKey(local.dailyTop3, cloud.dailyTop3),
     xp: Math.max(local.xp || 0, cloud.xp || 0),
     level: Math.max(local.level || 1, cloud.level || 1),
     userName: local.userName || cloud.userName || '',
