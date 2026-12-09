@@ -246,7 +246,7 @@ export function Pomodoro({ presets, setPresets, onSessionComplete, focus, focusT
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label="Focus mode" className="fixed inset-0 z-[60] bg-zinc-950 flex flex-col items-center justify-center gap-6 p-6 overflow-y-auto">
       <div className="w-full max-w-sm text-center">
-        <p className="font-sans text-[11px] tracking-[0.3em] text-zinc-500 font-bold mb-2">WORKING ON</p>
+        <p className="font-sans text-[11px] tracking-[0.2em] text-zinc-500 font-bold mb-2">WORKING ON</p>
         <label htmlFor="focus-task" className="sr-only">Task to focus on</label>
         <select
           id="focus-task"

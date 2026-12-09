@@ -52,7 +52,7 @@ export function CalPicker({ value, onChange, label, minDate }) {
 
         <div className="grid grid-cols-7 gap-0.5 mb-1">
           {DAYS_SHORT.map((d) => (
-            <div key={d} className="text-center text-[9px] text-zinc-500 font-sans">
+            <div key={d} className="text-center text-[10px] text-zinc-500 font-sans">
               {d[0]}
             </div>
           ))}

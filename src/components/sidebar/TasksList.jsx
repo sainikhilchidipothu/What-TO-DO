@@ -53,7 +53,7 @@ export function TasksList({
   return (
     <div className="border-t-2 border-zinc-800">
       <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800 bg-zinc-900/60">
-        <h2 className="font-sans text-[11px] tracking-[0.3em] text-zinc-400 font-bold m-0">TASKS</h2>
+        <h2 className="font-sans text-[11px] tracking-[0.2em] text-zinc-400 font-bold m-0">TASKS</h2>
         <button
           onClick={onAdd}
           aria-label="Add new task"
@@ -130,7 +130,7 @@ export function TasksList({
                   aria-label={done ? `Mark ${t.name} as not done` : `Mark ${t.name} as done`}
                   aria-pressed={done}
                   style={{ marginLeft: isUrgent && !done ? 12 : 0 }}
-                  className={`w-[18px] h-[18px] rounded flex-shrink-0 transition-all duration-150 border-2 cursor-pointer ${
+                  className={`tap-target w-[18px] h-[18px] rounded flex-shrink-0 transition-all duration-150 border-2 cursor-pointer ${
                     done ? 'border-zinc-400 bg-white' : 'border-zinc-600 bg-transparent'
                   }`}
                 >
@@ -151,7 +151,7 @@ export function TasksList({
                         : due.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
                     </p>
                     {linkedClass && (
-                      <span className="inline-block px-1.5 py-0.5 bg-emerald-950/60 border border-emerald-900 rounded font-sans text-[9px] text-emerald-400 font-bold">
+                      <span className="inline-block px-1.5 py-0.5 bg-emerald-950/60 border border-emerald-900 rounded font-sans text-[10px] text-emerald-400 font-bold">
                         {linkedClass.code || linkedClass.name}
                       </span>
                     )}
@@ -167,13 +167,13 @@ export function TasksList({
                     onClick={() => onTogglePick(t.id)}
                     aria-label={picks.includes(t.id) ? `Remove ${t.name} from today's top three` : `Add ${t.name} to today's top three`}
                     aria-pressed={picks.includes(t.id)}
-                    className={`text-sm px-0.5 bg-transparent border-none cursor-pointer ${picks.includes(t.id) ? 'text-amber-300' : 'text-zinc-600 hover:text-zinc-300'}`}
+                    className={`tap-target text-sm px-0.5 bg-transparent border-none cursor-pointer ${picks.includes(t.id) ? 'text-amber-300' : 'text-zinc-600 hover:text-zinc-300'}`}
                   >
                     {picks.includes(t.id) ? '★' : '☆'}
                   </button>
                 )}
                 <div aria-hidden="true" style={{ background: tierCol }} className="w-2 h-2 rounded-full flex-shrink-0" />
-                <button onClick={() => onDelete(t.id)} aria-label={`Delete ${t.name}`} className="font-sans text-[11px] px-1 py-0.5 rounded text-zinc-500 hover:text-red-400 bg-transparent border-none cursor-pointer transition-colors">✕</button>
+                <button onClick={() => onDelete(t.id)} aria-label={`Delete ${t.name}`} className="tap-target font-sans text-[11px] px-1 py-0.5 rounded text-zinc-500 hover:text-red-400 bg-transparent border-none cursor-pointer transition-colors">✕</button>
               </div>
             )
           })

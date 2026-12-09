@@ -49,7 +49,7 @@ export function MacroView({ year, state, onMonth, onHover, onHoverEnd }) {
             aria-label={`View ${MONTHS[m]} ${year} in detail`}
             className="bg-zinc-900/70 border border-zinc-800 hover:border-zinc-600 hover:bg-zinc-800/70 rounded-2xl p-6 cursor-pointer transition-all duration-200 text-left shadow-panel font-sans min-w-0"
           >
-            <p className="font-sans text-[15px] font-bold tracking-[0.3em] text-white mb-[18px] text-center">
+            <p className="font-sans text-[15px] font-bold tracking-[0.2em] text-white mb-[18px] text-center">
               {MONTHS[m].toUpperCase()}
             </p>
 

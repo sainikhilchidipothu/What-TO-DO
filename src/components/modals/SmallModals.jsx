@@ -57,7 +57,7 @@ export function HabitModal({ editId, initial, onClose, onSave }) {
             onClick={() => setDays((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]))}
             aria-pressed={days.includes(i)}
             aria-label={d}
-            className={`flex-1 py-1.5 rounded font-sans text-[9px] transition-colors duration-150 cursor-pointer border-none ${
+            className={`flex-1 py-1.5 rounded font-sans text-[10px] transition-colors duration-150 cursor-pointer border-none ${
               days.includes(i) ? 'bg-accent text-zinc-950 font-bold' : 'bg-zinc-900 text-zinc-400'
             }`}
           >
@@ -163,7 +163,7 @@ export function VacationModal({ vm, initialStart, initialEnd, onClose, onSave, o
       </p>
       {vm.active && (
         <div className="bg-zinc-900/60 border border-zinc-800 rounded-lg p-3 mb-4">
-          <p className="font-sans text-[9px] text-zinc-500 tracking-wide">CURRENTLY ACTIVE</p>
+          <p className="font-sans text-[10px] text-zinc-500 tracking-wide">CURRENTLY ACTIVE</p>
           <p className="font-sans text-xs text-zinc-300 mt-1">{vm.startDate} → {vm.endDate}</p>
         </div>
       )}
@@ -199,11 +199,11 @@ export function ClassesModal({ classes, onClose, onAdd, onEdit, onDelete }) {
               </p>
               {c.time && <p className="font-sans text-[10px] text-zinc-500 mt-0.5">🕐 {c.time}</p>}
               {c.location && <p className="font-sans text-[10px] text-zinc-500 mt-0.5">📍 {c.location}</p>}
-              <p className="font-sans text-[9px] text-zinc-500 mt-1">
+              <p className="font-sans text-[10px] text-zinc-500 mt-1">
                 {(c.days || []).map((d) => DAYS_SHORT[d]).join(' · ')}
               </p>
               {c.semesterId && (
-                <p className="font-sans text-[9px] text-emerald-500 mt-1">
+                <p className="font-sans text-[10px] text-emerald-500 mt-1">
                   {c.semesterId === 'spring-2026' ? 'Spring 2026' : c.semesterId}
                 </p>
               )}

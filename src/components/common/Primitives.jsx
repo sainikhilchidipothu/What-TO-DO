@@ -51,7 +51,7 @@ export function IconBtn({ children, onClick, ariaLabel, active = false, classNam
       aria-label={ariaLabel}
       aria-pressed={active}
       title={title}
-      className={`font-sans text-[11px] px-1.5 py-0.5 rounded transition-colors duration-150 cursor-pointer bg-transparent border-none ${
+      className={`tap-target font-sans text-[11px] px-1.5 py-0.5 rounded transition-colors duration-150 cursor-pointer bg-transparent border-none ${
         active ? 'text-accent' : 'text-zinc-500 hover:text-zinc-200'
       } ${className}`}
     >

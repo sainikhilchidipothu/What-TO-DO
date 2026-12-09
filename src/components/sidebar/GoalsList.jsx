@@ -26,7 +26,7 @@ export function GoalsList({
   return (
     <div className="border-t-2 border-zinc-800">
       <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800 bg-zinc-900/60">
-        <h2 className="font-sans text-[11px] tracking-[0.3em] text-zinc-400 font-bold m-0">GOALS</h2>
+        <h2 className="font-sans text-[11px] tracking-[0.2em] text-zinc-400 font-bold m-0">GOALS</h2>
         <div className="flex gap-2 items-center">
           <label className="sr-only" htmlFor="goal-cat-filter">
             Filter goals by category
@@ -102,14 +102,14 @@ export function GoalsList({
                     onClick={() => onTogglePin(h.id)}
                     aria-label={h.pinned ? `Unpin ${h.name}` : `Pin ${h.name}`}
                     aria-pressed={!!h.pinned}
-                    className={`font-sans text-[11px] px-1 py-0.5 rounded transition-colors bg-transparent border-none cursor-pointer ${h.pinned ? 'text-accent' : 'text-zinc-500 hover:text-zinc-300'}`}
+                    className={`tap-target font-sans text-[11px] px-1 py-0.5 rounded transition-colors bg-transparent border-none cursor-pointer ${h.pinned ? 'text-accent' : 'text-zinc-500 hover:text-zinc-300'}`}
                   >
                     ★
                   </button>
                   <button
                     onClick={() => onDelete(h.id)}
                     aria-label={`Delete ${h.name}`}
-                    className="font-sans text-[11px] px-1 py-0.5 rounded transition-colors bg-transparent border-none cursor-pointer text-zinc-500 hover:text-red-400"
+                    className="tap-target font-sans text-[11px] px-1 py-0.5 rounded transition-colors bg-transparent border-none cursor-pointer text-zinc-500 hover:text-red-400"
                   >
                     ✕
                   </button>

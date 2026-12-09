@@ -19,7 +19,7 @@ export function SemesterWidget({ state, onManage }) {
         <button
           onClick={onManage}
           aria-label="Manage semester"
-          className="bg-transparent border border-zinc-600 hover:border-zinc-500 text-zinc-400 hover:text-zinc-200 cursor-pointer rounded-md px-2.5 py-1 text-xs transition-colors duration-150"
+          className="tap-target bg-transparent border border-zinc-600 hover:border-zinc-500 text-zinc-400 hover:text-zinc-200 cursor-pointer rounded-md px-2.5 py-1 text-xs transition-colors duration-150"
         >
           ⚙
         </button>

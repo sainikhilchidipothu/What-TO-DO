@@ -13,15 +13,19 @@
     background: #09090b;
     color: #fff;
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', sans-serif;
-    font-weight: 500;
+    /* Apple's type ladder skips 500: body is 400, emphasis stays on the 600/700 classes. */
+    font-weight: 400;
     letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow: hidden;
     height: 100vh;
   }
 
   /* Accessible focus ring - visible but not obnoxious */
+  /* Apple's on-dark focus blue: stands out from the white buttons and grey borders. */
   :focus-visible {
-    outline: 2px solid #e4e4e7;
+    outline: 2px solid #2997ff;
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -30,6 +34,14 @@
   :focus:not(:focus-visible) {
     outline: none;
   }
+
+  /* Browser-default placeholder grey falls under 4.5:1 on these surfaces. */
+  ::placeholder { color: #8e8e93; opacity: 1; }
+
+  /* Press feedback (Apple uses a small scale-down on every button). */
+  button { transition-property: color, background-color, border-color, opacity, transform; }
+  button:active:not(:disabled) { transform: scale(0.97); }
+  button:disabled { cursor: not-allowed; opacity: 0.5; }
 
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: #121212; }
@@ -48,6 +60,12 @@
   .text-zinc-400 { color: #c4c4cc !important; }
   .text-zinc-300 { color: #e4e4e7 !important; }
   .text-zinc-200 { color: #f1f1f3 !important; }
+}
+
+/* Small icon buttons keep their look but get a 44px hit area on touch screens. */
+@media (pointer: coarse) {
+  .tap-target { position: relative; }
+  .tap-target::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 }
 
 /* Blinking urgent task indicator */
@@ -142,7 +160,7 @@
   border-radius: 3px;
   background: #18181b;
   color: #fff;
-  font-size: 6px;
+  font-size: 8px;
   line-height: 1.2;
   font-weight: 900;
   letter-spacing: 0.04em;
